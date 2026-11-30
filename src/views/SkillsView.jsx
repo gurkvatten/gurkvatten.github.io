@@ -12,7 +12,7 @@ export default function SkillsView({ lang }) {
                     <p className="text-base-content/45 mt-3 text-lg">{skills.body}</p>
                 </div>
 
-                <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div className="skills-grid grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     {Object.entries(skillCategories).map(([category, { items, headingClass, chipClass }]) => (
                         <div key={category} className="portfolio-card p-5">
                             <h3 className={`text-xs font-bold uppercase tracking-widest mb-4 ${headingClass}`}>

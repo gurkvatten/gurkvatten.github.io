@@ -7,7 +7,7 @@ export default function HeroView({ lang }) {
 
     return (
         <section id="hero">
-            <div className="max-w-6xl mx-auto px-5 py-12 md:py-24 grid md:grid-cols-[3fr_2fr] gap-10 items-center">
+            <div className="hero-layout max-w-6xl mx-auto px-5 py-12 md:py-24 grid md:grid-cols-[3fr_2fr] gap-10 items-center">
                 <div className="hero-copy p-5 sm:p-9">
                     <span className="chip chip-teal font-bold mb-5">{t.available}</span>
                     <h1 className="font-bold mb-4">

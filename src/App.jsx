@@ -8,6 +8,7 @@ import SkillsView from './views/SkillsView';
 import TimelineView from './views/TimelineView';
 
 export default function App() {
+    const showOriginalLayout = new URLSearchParams(window.location.search).get('layout') === 'original';
     const [lang, setLang] = useState(() => localStorage.getItem('lang') || 'sv');
 
     const toggleLang = () => {
@@ -28,10 +29,12 @@ export default function App() {
     return (
         <div className="min-h-screen flex flex-col">
             <Navbar lang={lang} onToggleLang={toggleLang} />
-            <main className="flex-1">
+            <main className="portfolio-main flex-1" data-layout={showOriginalLayout ? undefined : 'alternate'}>
                 <HeroView lang={lang} />
-                <SkillsView lang={lang} />
-                <TimelineView lang={lang} />
+                <div className="profile-sections">
+                    <SkillsView lang={lang} />
+                    <TimelineView lang={lang} />
+                </div>
                 <NewsView lang={lang} />
                 <ProjectView lang={lang} />
             </main>
