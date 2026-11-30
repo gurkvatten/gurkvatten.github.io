@@ -37,9 +37,9 @@ export const content = {
         hero: {
             firstName: 'Johan',
             lastName: 'Karlsson',
-            titleRole: 'App Utvecklare',
+            titleRole: 'Utvecklare',
             available: 'Öppen för möjligheter',
-            body: 'Jag är en apputvecklare specialiserad på Java och mobilutveckling i Swift och Kotlin. Jag har erfarenhet från fullstack-projekt och frontend med Flutter, och drivs av att skapa rena och funktionella lösningar.',
+            body: 'Jag är en utvecklare specialiserad på Java och mobilutveckling i Swift och Kotlin. Jag har erfarenhet från fullstack-projekt och frontend med Flutter, och drivs av att skapa rena och funktionella lösningar.',
             ctaContact: 'Kontakta Mig',
             ctaGithub: 'GitHub',
             ctaLinkedin: 'LinkedIn',
@@ -57,6 +57,13 @@ export const content = {
         timeline: {
             title: 'Erfarenhet & Utbildning',
             items: [
+                {
+                    period: '2026 – Idag',
+                    title: 'Praktik',
+                    subtitle: 'MobilityGuard – Javautvecklare',
+                    body: 'Jag är ute på praktik just nu.',
+                    type: 'education',
+                },
                 {
                     period: '2025 – Idag',
                     title: 'Yrkeshögskola',
@@ -98,7 +105,7 @@ export const content = {
             titleHighlight: 'Racing Manager',
             intro: 'Har du vad som krävs för att leda ett stall till toppen? Ta rollen som Team Principal i detta strategiska managerspel. Du bestämmer taktiken, du bygger bilen, och du tar konsekvenserna.',
             ctaPrimary: 'Ladda ner på App Store',
-            releaseLabel: 'v1.0',
+            releaseLabel: 'v2.1',
             features: [
                 {
                     icon: FaCar,
@@ -147,7 +154,7 @@ export const content = {
                 },
             ],
             releaseTitle: 'Redo att köra?',
-            releaseBody: 'Garagiste finns nu i App Store. Ladda ner och ta ditt stall till toppen!',
+            releaseBody: 'Garagiste finns nu i App Store och i stängt test på Android. Ladda ner och ta ditt stall till toppen!',
             releaseLink: 'Hämta Garagiste på App Store →',
         },
         footer: {
@@ -197,6 +204,13 @@ export const content = {
             title: 'Experience & Education',
             items: [
                 {
+                    period: '2026 – Present',
+                    title: 'Internship',
+                    subtitle: 'MobilityGuard – Java Developer',
+                    body: 'Right now im doing my internship.',
+                    type: 'education',
+                },
+                {
                     period: '2025 – Present',
                     title: 'Vocational College',
                     subtitle: 'IT Högskolan – Java Developer',
@@ -237,7 +251,7 @@ export const content = {
             titleHighlight: 'Racing Manager',
             intro: 'Do you have what it takes to lead a team to the top? Take the role of Team Principal in this strategic manager game. You set the tactics, you build the car, and you live with the results.',
             ctaPrimary: 'Download on App Store',
-            releaseLabel: 'v1.0',
+            releaseLabel: 'v2.1',
             features: [
                 {
                     icon: FaCar,
@@ -286,7 +300,7 @@ export const content = {
                 },
             ],
             releaseTitle: 'Ready to race?',
-            releaseBody: 'Garagiste is now available on the App Store. Download it and lead your team to the championship!',
+            releaseBody: 'Garagiste is now available on the App Store and in closed testing for Android. Download it and lead your team to the championship!',
             releaseLink: 'Get Garagiste on the App Store →',
         },
         footer: {
