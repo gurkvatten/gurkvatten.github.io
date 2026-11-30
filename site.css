@@ -2,27 +2,33 @@
 
 :root {
     color-scheme: light;
-    --paper: #f9f6ed;
-    --panel: #fffdf7;
-    --soft: #eee9fa;
-    --ink: #211b2c;
-    --muted-ink: #544b60;
-    --purple: #5424a6;
-    --yellow: #f7e25c;
-    --lavender: #c9b5ff;
-    --mint: #bfe7c9;
+    --paper: #fbf3ef;
+    --panel: #fffcfa;
+    --soft: #efddff;
+    --ink: #221332;
+    --muted-ink: #584667;
+    --purple: #601da9;
+    --pink-ink: #9b195f;
+    --teal-ink: #096759;
+    --yellow: #ffdf58;
+    --lavender: #bd9cff;
+    --pink: #ff83c5;
+    --teal: #5fe8cf;
+    --accent-ink: #221332;
     --display: "Space Grotesk", system-ui, sans-serif;
     --hard-shadow: 5px 5px 0 var(--ink);
 }
 
 :root[data-theme="neo-dark"] {
     color-scheme: dark;
-    --paper: #211b2c;
-    --panel: #2e263c;
-    --soft: #362e45;
-    --ink: #f9f6ed;
-    --muted-ink: #d2c8de;
-    --purple: #d4bfff;
+    --paper: #191127;
+    --panel: #271937;
+    --soft: #34204a;
+    --ink: #fbf3ef;
+    --muted-ink: #ddcce9;
+    --purple: #d6b9ff;
+    --pink-ink: #ff9bd0;
+    --teal-ink: #6cf2d8;
 }
 
 .site-header {
@@ -55,7 +61,7 @@
     border: 2px solid var(--ink);
     box-shadow: 3px 3px 0 var(--ink);
     background: var(--lavender);
-    color: #211b2c;
+    color: var(--accent-ink);
     font-size: 1.25rem;
     font-weight: 700;
     white-space: nowrap;
@@ -99,7 +105,7 @@
 .section-nav a:hover, .site-control:hover {
     border-color: var(--ink);
     background: var(--yellow);
-    color: #211b2c;
+    color: var(--accent-ink);
 }
 
 .site-menu { display: none; }
@@ -128,8 +134,8 @@
     --muted: var(--muted-ink);
     --faint: var(--muted-ink);
     --line: var(--ink);
-    --red: var(--purple);
-    --cyan: var(--purple);
+    --red: var(--pink-ink);
+    --cyan: var(--teal-ink);
     background: var(--paper);
     font-family: var(--display);
 }
@@ -155,13 +161,13 @@
     border-radius: 0;
     box-shadow: 3px 3px 0 var(--ink);
     background: var(--yellow);
-    color: #211b2c;
+    color: var(--accent-ink);
 }
 
 .project-page .button.alt { background: var(--panel); color: var(--ink); }
 .project-page .button:hover, .project-page .card .email-btn:hover {
-    background: var(--mint);
-    color: #211b2c;
+    background: var(--teal);
+    color: var(--accent-ink);
     opacity: 1;
     transform: none;
 }
