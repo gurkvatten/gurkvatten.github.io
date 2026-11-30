@@ -183,9 +183,9 @@ export const content = {
         hero: {
             firstName: 'Johan',
             lastName: 'Karlsson',
-            titleRole: 'App Developer',
+            titleRole: 'Developer',
             available: 'Open to opportunities',
-            body: "I'm an app developer specializing in Java and mobile development with Swift and Kotlin. I have experience in both fullstack projects and frontend work with Flutter, and I enjoy building clean, functional solutions.",
+            body: "I'm an developer specializing in Java and mobile development with Swift and Kotlin. I have experience in both fullstack projects and frontend work with Flutter, and I enjoy building clean, functional solutions.",
             ctaContact: 'Contact Me',
             ctaGithub: 'GitHub',
             ctaLinkedin: 'LinkedIn',
