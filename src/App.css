@@ -116,6 +116,36 @@ body {
     overflow-wrap: anywhere;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+    .hero-portrait {
+        animation: hero-frame-settle 580ms cubic-bezier(.2, .75, .35, 1);
+    }
+
+    .hero-copy h1 .text-primary {
+        animation: hero-color-align 480ms ease-out;
+    }
+}
+
+@keyframes hero-frame-settle {
+    from {
+        box-shadow: -4px -2px 0 var(--pink), 2px 2px 0 var(--teal);
+    }
+
+    55% {
+        box-shadow: 6px 6px 0 var(--ink), 12px 9px 0 var(--teal);
+    }
+}
+
+@keyframes hero-color-align {
+    from {
+        text-shadow: -5px 0 var(--pink), 5px 0 var(--teal);
+    }
+
+    to {
+        text-shadow: 0 0 transparent, 0 0 transparent;
+    }
+}
+
 #root .btn {
     border: 2px solid var(--ink);
     box-shadow: 3px 3px 0 var(--ink);
