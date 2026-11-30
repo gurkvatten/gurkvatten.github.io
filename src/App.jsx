@@ -17,8 +17,12 @@ export default function App() {
     };
 
     useEffect(() => {
-        const savedTheme = localStorage.getItem('theme') || 'apex';
-        document.documentElement.setAttribute('data-theme', savedTheme);
+        document.documentElement.lang = lang;
+    }, [lang]);
+
+    useEffect(() => {
+        const section = document.getElementById(window.location.hash.slice(1));
+        section?.scrollIntoView();
     }, []);
 
     return (

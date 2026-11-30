@@ -9,57 +9,12 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Barlow+Condensed:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <style>
-        :root {
-            --ink: #f2f4f6;
-            --muted: #9aa3ad;
-            --faint: #59616b;
-            --line: rgba(255,255,255,.12);
-            --red: #ff4b35;
-            --cyan: #56d9d0;
-            --night: #080b0e;
-            --panel: rgba(18, 23, 28, .76);
-        }
-
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        html { background: var(--night); }
         body {
             min-height: 100vh;
             color: var(--ink);
-            background:
-                radial-gradient(circle at 76% 22%, rgba(255, 75, 53, .14), transparent 26rem),
-                radial-gradient(circle at 14% 86%, rgba(86, 217, 208, .08), transparent 24rem),
-                var(--night);
-            font-family: 'Space Grotesk', sans-serif;
-            overflow-x: hidden;
-        }
-        body::before {
-            content: '';
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            opacity: .32;
-            background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
-            background-size: 4rem 4rem;
-            mask-image: linear-gradient(to bottom, black, transparent 80%);
         }
         a { color: inherit; text-decoration: none; }
-
-        .topbar {
-            position: relative;
-            z-index: 1;
-            max-width: 75rem;
-            margin: 0 auto;
-            padding: 1.6rem 2rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-bottom: 1px solid var(--line);
-        }
-        .brand { display: inline-flex; align-items: center; gap: .7rem; }
-        .brand-mark { color: var(--red); font: 900 1.25rem 'Aldrich', sans-serif; letter-spacing: -.08em; }
-        .brand-name { color: var(--faint); font: 600 .65rem 'Aldrich', sans-serif; letter-spacing: .2em; text-transform: uppercase; }
-        .back { color: var(--muted); font-size: .78rem; transition: color .2s; }
-        .back:hover { color: var(--ink); }
 
         main { position: relative; z-index: 1; max-width: 75rem; margin: 0 auto; padding: 6.5rem 2rem 5rem; }
         .hero { max-width: 53rem; }
@@ -91,10 +46,9 @@
         footer a:hover { color: var(--ink); }
 
         @media (max-width: 640px) {
-            .topbar, main { padding-left: 1.25rem; padding-right: 1.25rem; }
+            main { padding-left: 1.25rem; padding-right: 1.25rem; }
             main { padding-top: 5rem; }
-            .brand-name { display: none; }
-            h1 { font-size: clamp(4rem, 22vw, 7rem); }
+            h1 { font-size: clamp(3rem, 16vw, 7rem); }
             .status { margin-top: 4rem; align-items: flex-start; flex-wrap: wrap; }
             .status span:last-child { width: 100%; margin-left: 1.55rem; }
             .details { grid-template-columns: 1fr; }
@@ -102,23 +56,29 @@
             footer { padding-left: 1.25rem; padding-right: 1.25rem; flex-direction: column; }
         }
     </style>
+    <link rel="stylesheet" href="/site.css">
+    <script src="/theme.js"></script>
 </head>
-<body>
-    <header class="topbar">
-        <a href="/" class="brand" aria-label="Back to Johan Karlsson's portfolio">
-            <span class="brand-mark">JK</span>
-            <span class="brand-name">Portfolio / 2026</span>
-        </a>
-        <a href="/" class="back">← Back to portfolio</a>
-    </header>
+<body class="project-page speed-page">
+<header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+        <a class="site-brand" href="/" aria-label="Portfolio home">JK<span>Portfolio</span></a>
+        <ul class="site-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/dos/" aria-current="page">Dreams of Speed</a></li>
+            <li><a href="/garagiste/support/">Garagiste Support</a></li>
+            <li><a href="/garagiste/privacy/">Privacy Policy</a></li>
+        </ul>
+    </nav>
+</header>
 
-    <main>
+<main>
         <section class="hero" aria-labelledby="title">
             <p class="kicker">Project in development</p>
             <h1 id="title">Dreams<br /><span>of Speed</span></h1>
             <p class="intro"><strong>Build your team. Find your line. Chase the dream.</strong><br />Dreams of Speed is an upcoming racing RPG where you create your own racing team, shape its identity and compete against other players on the road to the top.</p>
             <div class="actions">
-                <a class="button" href="mailto:johanwilhelmkarlsson@gmail.com?subject=Dreams%20of%20Speed">Stay in the loop <span aria-hidden="true">↗</span></a>
+                <a class="button" href="mailto:johanwilhelmkarlsson@gmail.com?subject=Dreams%20of%20Speed">Stay in the loop</a>
                 <a class="button alt" href="/">Explore my work</a>
             </div>
         </section>

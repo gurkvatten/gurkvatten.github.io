@@ -1,0 +1,179 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+    color-scheme: light;
+    --paper: #f9f6ed;
+    --panel: #fffdf7;
+    --soft: #eee9fa;
+    --ink: #211b2c;
+    --muted-ink: #544b60;
+    --purple: #5424a6;
+    --yellow: #f7e25c;
+    --lavender: #c9b5ff;
+    --mint: #bfe7c9;
+    --display: "Space Grotesk", system-ui, sans-serif;
+    --hard-shadow: 5px 5px 0 var(--ink);
+}
+
+:root[data-theme="neo-dark"] {
+    color-scheme: dark;
+    --paper: #211b2c;
+    --panel: #2e263c;
+    --soft: #362e45;
+    --ink: #f9f6ed;
+    --muted-ink: #d2c8de;
+    --purple: #d4bfff;
+}
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--paper);
+    color: var(--ink);
+    border-bottom: 2px solid var(--ink);
+    font-family: var(--display);
+}
+
+.site-header .site-nav {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: min(100%, 72rem);
+    margin: auto;
+    padding: .75rem 1.25rem;
+}
+
+.site-header a { text-decoration: none; }
+.site-header a:hover { opacity: 1; }
+
+.site-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .65rem;
+    padding: .35rem .65rem;
+    border: 2px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+    background: var(--lavender);
+    color: #211b2c;
+    font-size: 1.25rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.site-brand span {
+    font-size: .875rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+}
+
+.site-links, .site-tools {
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+}
+
+.site-links { margin: 0 auto; padding: 0; list-style: none; }
+.site-tools { margin-left: auto; }
+
+.site-links a, .section-nav a, .site-control {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.5rem;
+    padding: .35rem .65rem;
+    border: 2px solid transparent;
+    color: var(--ink);
+    font-size: .875rem;
+    font-weight: 700;
+}
+
+.site-control {
+    min-width: 2.5rem;
+    border-color: var(--ink);
+    background: var(--panel);
+    cursor: pointer;
+}
+
+.site-links a[aria-current], .site-links a:hover,
+.section-nav a:hover, .site-control:hover {
+    border-color: var(--ink);
+    background: var(--yellow);
+    color: #211b2c;
+}
+
+.site-menu { display: none; }
+
+.section-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .15rem .5rem;
+    padding: .15rem .5rem;
+    background: var(--soft);
+    border-top: 1px solid var(--ink);
+}
+
+:focus-visible {
+    outline: 3px solid var(--purple);
+    outline-offset: 3px;
+}
+
+.project-page {
+    --bg: var(--paper);
+    --surface: var(--panel);
+    --border: var(--ink);
+    --primary: var(--purple);
+    --text: var(--ink);
+    --muted: var(--muted-ink);
+    --faint: var(--muted-ink);
+    --line: var(--ink);
+    --red: var(--purple);
+    --cyan: var(--purple);
+    background: var(--paper);
+    font-family: var(--display);
+}
+
+.project-page h1, .project-page h2, .project-page h3 {
+    font-family: var(--display);
+    font-weight: 700;
+}
+
+.speed-page h1 { font-family: "Barlow Condensed", var(--display); }
+
+.project-page .card, .project-page .details {
+    border: 2px solid var(--ink);
+    border-radius: 0;
+    box-shadow: var(--hard-shadow);
+}
+
+.project-page .detail { background: var(--panel); }
+.project-page .detail p, .project-page .card p { font-size: 1rem; }
+
+.project-page .button, .project-page .card .email-btn {
+    border: 2px solid var(--ink);
+    border-radius: 0;
+    box-shadow: 3px 3px 0 var(--ink);
+    background: var(--yellow);
+    color: #211b2c;
+}
+
+.project-page .button.alt { background: var(--panel); color: var(--ink); }
+.project-page .button:hover, .project-page .card .email-btn:hover {
+    background: var(--mint);
+    color: #211b2c;
+    opacity: 1;
+    transform: none;
+}
+
+@media (max-width: 54rem) {
+    .site-header .site-nav { flex-wrap: wrap; gap: .5rem; }
+    .site-menu { display: inline-flex; }
+    .site-links {
+        order: 1;
+        flex-wrap: wrap;
+        width: 100%;
+        margin: 0;
+    }
+    .site-links[data-open="false"] { display: none; }
+}

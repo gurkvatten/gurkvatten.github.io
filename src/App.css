@@ -1,112 +1,83 @@
-/* Apex theme — dark racing portfolio */
-
-@import url('https://fonts.googleapis.com/css2?family=Aldrich&display=swap');
 @import "tailwindcss";
 @plugin "daisyui" {
     themes: false;
 }
 
-/* ── Dark theme (default) ─────────────────────────────── */
-@plugin "daisyui/theme" {
-    name: "apex";
-    default: true;
-    prefersdark: true;
-    color-scheme: "dark";
-    --color-base-100: oklch(20% 0.008 265);
-    --color-base-200: oklch(25% 0.008 265);
-    --color-base-300: oklch(30% 0.010 265);
-    --color-base-content: oklch(93% 0.005 265);
-    --color-primary: oklch(60% 0.240 295);
-    --color-primary-content: oklch(98% 0 0);
-    --color-secondary: oklch(72% 0.18 50);
-    --color-secondary-content: oklch(10% 0 0);
-    --color-accent: oklch(72% 0.15 200);
-    --color-accent-content: oklch(10% 0.01 200);
-    --color-neutral: oklch(30% 0.008 265);
-    --color-neutral-content: oklch(75% 0.005 265);
-    --color-info: oklch(65% 0.16 232);
-    --color-info-content: oklch(98% 0 0);
-    --color-success: oklch(65% 0.19 149);
-    --color-success-content: oklch(98% 0 0);
-    --color-warning: oklch(72% 0.19 84);
-    --color-warning-content: oklch(10% 0 0);
-    --color-error: oklch(65% 0.22 0);
-    --color-error-content: oklch(98% 0 0);
-    --radius-selector: 0.375rem;
-    --radius-field: 0.375rem;
-    --radius-box: 0.75rem;
-    --size-selector: 0.3125rem;
-    --size-field: 0.3125rem;
-    --border: 1px;
+:root {
+    --color-base-100: var(--paper);
+    --color-base-200: var(--soft);
+    --color-base-300: var(--panel);
+    --color-base-content: var(--ink);
+    --color-primary: var(--purple);
+    --color-primary-content: var(--paper);
+    --color-secondary: var(--purple);
+    --color-accent: var(--purple);
+    --radius-field: 0;
+    --radius-box: 0;
+    --radius-selector: 0;
+    --border: 2px;
     --depth: 0;
-    --noise: 0;
 }
 
-/* ── Light theme ──────────────────────────────────────── */
-@plugin "daisyui/theme" {
-    name: "apex-light";
-    default: false;
-    prefersdark: false;
-    color-scheme: "light";
-    --color-base-100: oklch(98% 0.002 264);
-    --color-base-200: oklch(95% 0.003 264);
-    --color-base-300: oklch(90% 0.005 264);
-    --color-base-content: oklch(12% 0.008 265);
-    --color-primary: oklch(50% 0.230 295);
-    --color-primary-content: oklch(98% 0 0);
-    --color-secondary: oklch(58% 0.18 50);
-    --color-secondary-content: oklch(98% 0 0);
-    --color-accent: oklch(50% 0.16 200);
-    --color-accent-content: oklch(98% 0 0);
-    --color-neutral: oklch(90% 0.005 264);
-    --color-neutral-content: oklch(25% 0.008 264);
-    --color-info: oklch(50% 0.16 232);
-    --color-info-content: oklch(98% 0 0);
-    --color-success: oklch(50% 0.19 149);
-    --color-success-content: oklch(98% 0 0);
-    --color-warning: oklch(58% 0.19 84);
-    --color-warning-content: oklch(98% 0 0);
-    --color-error: oklch(50% 0.22 0);
-    --color-error-content: oklch(98% 0 0);
-    --radius-selector: 0.375rem;
-    --radius-field: 0.375rem;
-    --radius-box: 0.75rem;
-    --size-selector: 0.3125rem;
-    --size-field: 0.3125rem;
-    --border: 1px;
-    --depth: 0;
-    --noise: 0;
-}
-
-/* ── Global ───────────────────────────────────────────── */
-html {
-    min-height: 100%;
-    scroll-behavior: smooth;
-}
-
-#root {
-    min-height: 100vh;
-}
+html { scroll-padding-top: 8rem; }
 
 body {
     min-height: 100vh;
-    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    background-color: var(--color-base-100);
-    color: var(--color-base-content);
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--display);
 }
 
-/* ── Headings font ────────────────────────────────────── */
-h1, h2, h3, h4 {
-    font-family: 'Aldrich', sans-serif;
+#hero {
+    background-image: radial-gradient(color-mix(in srgb, var(--ink) 20%, transparent) 1px, transparent 1px);
+    background-size: 20px 20px;
 }
 
-/* Section number label */
-.section-num {
-    display: block;
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--color-primary);
-    margin-bottom: 0.5rem;
+#root main > section + section, #root footer { border-top: 2px solid var(--ink); }
+
+.hero-copy, .portfolio-card, .hero-portrait {
+    background: var(--panel);
+    border: 2px solid var(--ink);
+    box-shadow: var(--hard-shadow);
+}
+
+.hero-portrait {
+    background: var(--lavender);
+    padding: .65rem;
+    width: min(100%, 25rem);
+    transform: rotate(2deg);
+}
+
+.hero-portrait img { border: 2px solid #211b2c; }
+
+.hero-copy h1 {
+    font-size: clamp(2.45rem, 8vw, 6rem);
+    line-height: .91;
+    letter-spacing: -.065em;
+    overflow-wrap: anywhere;
+}
+
+#root .btn {
+    border: 2px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+    border-radius: 0;
+    background: var(--panel);
+    color: var(--ink);
+    font-size: .875rem;
+}
+
+#root .btn-primary, #root .btn:hover {
+    background: var(--yellow);
+    color: #211b2c;
+}
+
+#root .badge { background: var(--mint); color: #211b2c; }
+
+#root main p, #root footer p { color: var(--muted-ink); }
+#root main .hero-role { color: var(--ink); }
+#root main .portfolio-card p { font-size: 1rem; }
+#root main .shot-image { width: 100%; height: auto; border: 2px solid var(--ink); }
+
+@media (max-width: 25rem) {
+    .section-nav a { padding-inline: .3rem; }
 }
