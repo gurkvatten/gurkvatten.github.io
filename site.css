@@ -174,7 +174,7 @@ h1 { font-stretch: 90%; }
     transform: none;
 }
 
-@media (max-width: 54rem) {
+@media (max-width: 60rem) {
     .site-header .site-nav { flex-wrap: wrap; gap: .5rem; }
     .site-menu { display: inline-flex; }
     .site-links {
