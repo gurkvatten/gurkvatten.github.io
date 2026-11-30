@@ -32,6 +32,53 @@
     --teal-ink: #6cf2d8;
 }
 
+.site-grid {
+    --site-grid-size: 24px;
+    --section-gap: clamp(1.75rem, 4vw, 3rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: var(--section-gap);
+    padding: var(--section-gap) clamp(1rem, 4vw, 2rem);
+    --grid-line: color-mix(in srgb, var(--purple) 16%, transparent);
+    background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: var(--site-grid-size) var(--site-grid-size);
+}
+
+.site-grid > * {
+    width: min(100%, var(--section-max-width, 72rem));
+    margin-inline: auto;
+}
+
+.section-card,
+.portfolio-main > section,
+.profile-sections > section {
+    min-width: 0;
+    background: var(--soft);
+    border: 2px solid var(--ink);
+    box-shadow: var(--hard-shadow);
+}
+
+.section-card { padding: clamp(1rem, 4vw, 2.5rem); }
+
+@media (prefers-reduced-motion: no-preference) {
+    .site-grid { animation: site-grid-drift 4.5s ease-out; }
+}
+
+@keyframes site-grid-drift {
+    from {
+        background-position: var(--site-grid-size) var(--site-grid-size);
+    }
+
+    to {
+        background-position: 0 0;
+    }
+}
+
+portfolio-header { display: block; }
+
 .site-header {
     position: sticky;
     top: 0;
@@ -138,9 +185,14 @@
     --line: var(--ink);
     --red: var(--pink-ink);
     --cyan: var(--teal-ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
     background: var(--paper);
     font-family: var(--font-body);
 }
+
+.project-page > .site-grid { flex: 1; }
 
 h1, h2, h3, h4 {
     font-family: var(--font-heading);
@@ -158,7 +210,7 @@ h1 { font-stretch: 90%; }
 .project-page .detail { background: var(--panel); }
 .project-page .detail p, .project-page .card p { font-size: 1rem; }
 
-.project-page .button, .project-page .card .email-btn {
+.project-page .button, .project-page .section-card .email-btn {
     border: 2px solid var(--ink);
     border-radius: 0;
     box-shadow: 3px 3px 0 var(--ink);
@@ -167,7 +219,7 @@ h1 { font-stretch: 90%; }
 }
 
 .project-page .button.alt { background: var(--panel); color: var(--ink); }
-.project-page .button:hover, .project-page .card .email-btn:hover {
+.project-page .button:hover, .project-page .section-card .email-btn:hover {
     background: var(--teal);
     color: var(--accent-ink);
     opacity: 1;

@@ -20,16 +20,10 @@
         a { color: var(--primary); text-decoration: none; }
         a:hover { opacity: 0.75; }
 
-        main {
-            flex: 1;
-            max-width: 56rem;
-            margin: 0 auto;
-            padding: 4rem 1.25rem 6rem;
-            width: 100%;
-        }
+        main { --section-max-width: 56rem; }
 
         .eyebrow {
-            font-size: 0.7rem;
+            font-size: .875rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.2em;
@@ -50,30 +44,23 @@
             font-size: 1rem;
             line-height: 1.65;
             max-width: 38rem;
-            margin-bottom: 3rem;
         }
 
-        .card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 1rem;
-            padding: 1.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .card h2 {
+        .section-card h2 {
             font-size: 1rem;
             font-weight: 700;
             margin-bottom: 0.5rem;
         }
 
-        .card p {
+        .section-card p {
             color: var(--muted);
             font-size: 0.9rem;
             line-height: 1.6;
         }
 
-        .card .email-btn {
+        .section-card .email-btn {
+            max-width: 100%;
+            overflow-wrap: anywhere;
             display: inline-flex;
             align-items: center;
             gap: 0.4rem;
@@ -83,10 +70,9 @@
             color: #fff;
             font-size: 0.85rem;
             font-weight: 600;
-            border-radius: 0.5rem;
             transition: opacity 0.15s;
         }
-        .card .email-btn:hover { opacity: 0.8; }
+        .section-card .email-btn:hover { opacity: 0.8; }
 
         .faq-item { border-top: 1px solid var(--border); padding-top: 1.25rem; margin-top: 1.25rem; }
         .faq-item:first-child { border-top: none; padding-top: 0; margin-top: 0; }
@@ -114,32 +100,24 @@
     </style>
     <link rel="stylesheet" href="/site.css">
     <script src="/theme.js"></script>
+    <script type="module" src="/site-header.js"></script>
 </head>
 <body class="project-page">
 
-<header class="site-header">
-    <nav class="site-nav" aria-label="Main navigation">
-        <a class="site-brand" href="/" aria-label="Portfolio home">JK<span>Portfolio</span></a>
-        <ul class="site-links">
-            <li><a href="/">Home</a></li>
-            <li><a href="/blogg/en/">Blog</a></li>
-            <li><a href="/dos/">Dreams of Speed</a></li>
-            <li><a href="/garagiste/support/" aria-current="page">Garagiste Support</a></li>
-            <li><a href="/garagiste/privacy/">Privacy Policy</a></li>
-        </ul>
-    </nav>
-</header>
+<header class="site-header"><portfolio-header></portfolio-header></header>
 
-<main>
-    <p class="eyebrow">Garagiste – Racing Manager</p>
-    <h1>Support</h1>
-    <p class="intro">
-        Having trouble with Garagiste? I'm happy to help. Reach out via email
-        or check the FAQ below for quick answers.
-    </p>
+<main class="site-grid">
+    <section class="section-card">
+        <p class="eyebrow">Garagiste – Racing Manager</p>
+        <h1>Support</h1>
+        <p class="intro">
+            Having trouble with Garagiste? I'm happy to help. Reach out via email
+            or check the FAQ below for quick answers.
+        </p>
+    </section>
 
     <!-- Contact card -->
-    <div class="card">
+    <div class="section-card">
         <h2>Contact</h2>
         <p>
             Send me an email and I'll get back to you as soon as possible.
@@ -152,7 +130,7 @@
     </div>
 
     <!-- FAQ -->
-    <div class="card">
+    <div class="section-card">
         <h2>Frequently Asked Questions</h2>
 
         <div class="faq-item">
