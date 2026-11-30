@@ -12,28 +12,10 @@ export const GITHUB = 'https://github.com/gurkvatten';
 export const LINKEDIN = 'https://www.linkedin.com/in/johan-karlsson-871537223';
 export const EMAIL = 'mailto:johanwilhelmkarlsson@gmail.com';
 export const APPSTORE = 'https://apps.apple.com/se/app/garagiste/id6743622569';
-export const DREAMS_OF_SPEED = '/dos/';
 export { profilBild, garagisteIcon };
 
 export const content = {
     sv: {
-        nav: {
-            home: 'Hem',
-            skills: 'Färdigheter',
-            timeline: 'Erfarenhet',
-            news: 'Vad jag gör nu',
-            blog: 'Blogg',
-            project: 'Projekt',
-            themeAria: 'Växla tema',
-            langAria: 'Byt språk till engelska',
-            langLabel: 'EN',
-            menuAria: 'Öppna meny',
-            closeMenu: 'Stäng meny',
-            navigation: 'Huvudmeny',
-            sections: 'På den här sidan',
-            support: 'Garagiste-support',
-            privacy: 'Integritetspolicy',
-        },
         hero: {
             firstName: 'Johan',
             lastName: 'Karlsson',
@@ -163,23 +145,6 @@ export const content = {
         },
     },
     en: {
-        nav: {
-            home: 'Home',
-            skills: 'Skills',
-            timeline: 'Experience',
-            news: 'What I’m working on',
-            blog: 'Blog',
-            project: 'Project',
-            themeAria: 'Toggle theme',
-            langAria: 'Byt språk till svenska',
-            langLabel: 'SV',
-            menuAria: 'Open menu',
-            closeMenu: 'Close menu',
-            navigation: 'Main navigation',
-            sections: 'On this page',
-            support: 'Garagiste Support',
-            privacy: 'Privacy Policy',
-        },
         hero: {
             firstName: 'Johan',
             lastName: 'Karlsson',

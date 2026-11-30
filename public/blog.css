@@ -4,9 +4,7 @@ body { margin: 0; color: var(--ink); }
 a { color: var(--purple); text-underline-offset: .2em; }
 
 .blog-main {
-    width: min(100%, 49rem);
-    margin-inline: auto;
-    padding: clamp(2rem, 6vw, 4rem) 1.25rem 5rem;
+    --section-max-width: 49rem;
     overflow-wrap: anywhere;
 }
 
@@ -29,14 +27,16 @@ a { color: var(--purple); text-underline-offset: .2em; }
 .blog-list {
     display: grid;
     gap: 1.25rem;
+    margin-block: 0;
     padding: 0;
     list-style: none;
 }
 
-.blog-card { padding: clamp(1.15rem, 3vw, 1.75rem); background: var(--panel); }
+.blog-card { padding: clamp(1.15rem, 3vw, 1.75rem); background: var(--soft); }
 .blog-card h2 { margin: .6rem 0 .4rem; font-size: clamp(1.5rem, 4vw, 2rem); line-height: 1.15; }
 .blog-card p { margin: 0; color: var(--muted-ink); line-height: 1.6; }
-.blog-back { display: inline-block; margin-bottom: 2rem; font-weight: 700; }
+.blog-back { display: inline-block; margin-bottom: 1.5rem; font-weight: 700; }
+.blog-main > header h1 { margin-block: 0; }
 
 .blog-heading { border-bottom: 2px solid var(--ink); }
 .blog-prose { font-size: 1.0625rem; line-height: 1.7; }

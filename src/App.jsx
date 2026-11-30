@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import AppFooter from './components/AppFooter';
-import Navbar from './components/Navbar';
 import HeroView from './views/HeroView';
 import NewsView from './views/NewsView';
 import ProjectView from './views/ProjectView';
@@ -9,13 +8,13 @@ import TimelineView from './views/TimelineView';
 
 export default function App() {
     const showOriginalLayout = new URLSearchParams(window.location.search).get('layout') === 'original';
-    const [lang, setLang] = useState(() => localStorage.getItem('lang') || 'sv');
+    const [lang, setLang] = useState(() => localStorage.getItem('lang') === 'en' ? 'en' : 'sv');
 
-    const toggleLang = () => {
-        const next = lang === 'sv' ? 'en' : 'sv';
-        setLang(next);
-        localStorage.setItem('lang', next);
-    };
+    useEffect(() => {
+        const updateLanguage = (event) => setLang(event.detail);
+        window.addEventListener('portfolio-language-change', updateLanguage);
+        return () => window.removeEventListener('portfolio-language-change', updateLanguage);
+    }, []);
 
     useEffect(() => {
         document.documentElement.lang = lang;
@@ -28,8 +27,8 @@ export default function App() {
 
     return (
         <div className="min-h-screen flex flex-col">
-            <Navbar lang={lang} onToggleLang={toggleLang} />
-            <main className="portfolio-main flex-1" data-layout={showOriginalLayout ? undefined : 'alternate'}>
+            <header className="site-header"><portfolio-header /></header>
+            <main className="site-grid portfolio-main flex-1" data-layout={showOriginalLayout ? undefined : 'alternate'}>
                 <HeroView lang={lang} />
                 <div className="profile-sections">
                     <SkillsView lang={lang} />

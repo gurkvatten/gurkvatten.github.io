@@ -7,8 +7,8 @@ const markdown = new MarkdownIt();
 const escape = markdown.utils.escapeHtml;
 const metadataModule = 'virtual:blog-posts';
 const locales = {
-    sv: { archive: '/blogg/', heading: 'Blogg', home: 'Hem', support: 'Garagiste-support', privacy: 'Integritetspolicy', navigation: 'Huvudmeny', allPosts: 'Alla inlägg' },
-    en: { archive: '/blogg/en/', heading: 'Blog', home: 'Home', support: 'Garagiste Support', privacy: 'Privacy Policy', navigation: 'Main navigation', allPosts: 'All posts' },
+    sv: { archive: '/blogg/', heading: 'Blogg', allPosts: 'Alla inlägg' },
+    en: { archive: '/blogg/en/', heading: 'Blog', allPosts: 'All posts' },
 };
 
 function readPosts() {
@@ -52,7 +52,6 @@ function readPosts() {
 }
 
 function renderPage(lang, title, main) {
-    const labels = locales[lang];
     return `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -63,21 +62,11 @@ function renderPage(lang, title, main) {
     <link rel="stylesheet" href="/site.css">
     <link rel="stylesheet" href="/blog.css">
     <script src="/theme.js"></script>
+    <script type="module" src="/site-header.js"></script>
 </head>
 <body class="project-page">
-    <header class="site-header">
-        <nav class="site-nav" aria-label="${labels.navigation}">
-            <a class="site-brand" href="/" aria-label="${labels.home}">JK<span>Portfolio</span></a>
-            <ul class="site-links">
-                <li><a href="/">${labels.home}</a></li>
-                <li><a href="${labels.archive}" aria-current="${title === labels.heading ? 'page' : 'location'}">${labels.heading}</a></li>
-                <li><a href="/dos/">Dreams of Speed</a></li>
-                <li><a href="/garagiste/support/">${labels.support}</a></li>
-                <li><a href="/garagiste/privacy/">${labels.privacy}</a></li>
-            </ul>
-        </nav>
-    </header>
-    <main class="blog-main">
+    <header class="site-header"><portfolio-header></portfolio-header></header>
+    <main class="site-grid blog-main">
         ${main}
     </main>
 </body>
@@ -89,17 +78,17 @@ function renderPages(posts) {
     for (const [lang, articles] of Object.entries(posts)) {
         const { archive, heading, allPosts } = locales[lang];
         const entries = articles.map(({ lang: articleLang, title, href, date, label, excerpt }) => `
-            <li class="card blog-card">
+            <li class="section-card blog-card">
                 <time datetime="${date}">${label}</time>
                 <h2 lang="${articleLang}"><a href="${href}">${escape(title)}</a></h2>
                 <p lang="${articleLang}">${escape(excerpt)}</p>
             </li>`).join('');
-        pages.set(archive, renderPage(lang, heading, `<h1>${heading}</h1><ul class="blog-list">${entries}</ul>`));
+        pages.set(archive, renderPage(lang, heading, `<header class="section-card"><h1>${heading}</h1></header><ul class="blog-list">${entries}</ul>`));
 
         for (const post of articles) {
             pages.set(post.href, renderPage(lang, post.title, `
-                <a class="blog-back" href="${archive}">${allPosts}</a>
-                <article>
+                <article class="section-card">
+                    <a class="blog-back" href="${archive}">${allPosts}</a>
                     <header class="blog-heading">
                         <time datetime="${post.date}">${post.label}</time>
                         <h1 lang="${post.lang}">${escape(post.title)}</h1>
