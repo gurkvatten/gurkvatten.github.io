@@ -1,5 +1,4 @@
-title: "Garagiste finns nu i App Store!"
-tags: [garagiste, motorsport, ios, spel, lansering]
+# Garagiste finns nu i App Store!
 
 Garagiste finns nu i App Store!
 

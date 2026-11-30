@@ -1,5 +1,4 @@
-title: "Garagiste is Now Available on the App Store!"
-tags: [garagiste, motorsport, ios, gaming, launch]
+# Garagiste is Now Available on the App Store!
 
 Garagiste is Now Available on the App Store!
 
