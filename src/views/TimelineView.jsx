@@ -15,7 +15,7 @@ export default function TimelineView({ lang }) {
                     {timeline.items.map(({ period, type, title, subtitle, body }) => (
                         <div key={title} className="grid md:grid-cols-[180px_1fr] gap-4 group">
                             <div className="flex md:flex-col items-start gap-2 md:pt-1">
-                                <span className="text-sm font-mono font-semibold text-primary whitespace-nowrap">{period}</span>
+                                <span className="text-sm tabular-nums font-semibold text-primary whitespace-nowrap">{period}</span>
                                 <span className={`chip font-bold uppercase ${typeStyle[type]}`}>
                                     {typeLabel[lang][type]}
                                 </span>

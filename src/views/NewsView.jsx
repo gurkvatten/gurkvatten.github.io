@@ -13,7 +13,7 @@ export default function NewsView({ lang }) {
                             {news.titleLead} <span className="text-primary">{news.titleHighlight}</span>
                         </h2>
                     </div>
-                    <p className="text-base-content/25 text-xs font-mono shrink-0">{news.updated}</p>
+                    <p className="text-base-content/25 text-xs tabular-nums shrink-0">{news.updated}</p>
                 </div>
 
                 <div className="grid sm:grid-cols-2 gap-4">
@@ -21,7 +21,7 @@ export default function NewsView({ lang }) {
                         <div key={title} className="portfolio-card p-5 hover:border-primary/25 transition-colors duration-200">
                             <div className="flex items-start justify-between gap-4 mb-3">
                                 <h3 className="font-bold text-base leading-snug">{title}</h3>
-                                <span className="chip chip-yellow shrink-0 font-mono">
+                                <span className="chip chip-yellow shrink-0 tabular-nums">
                                     {date}
                                 </span>
                             </div>

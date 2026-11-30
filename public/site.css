@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600..800&family=DM+Sans:wght@400..900&display=swap');
 
 :root {
     color-scheme: light;
@@ -15,7 +15,8 @@
     --pink: #ff83c5;
     --teal: #5fe8cf;
     --accent-ink: #221332;
-    --display: "Space Grotesk", system-ui, sans-serif;
+    --font-heading: "Bricolage Grotesque", system-ui, sans-serif;
+    --font-body: "DM Sans", system-ui, sans-serif;
     --hard-shadow: 5px 5px 0 var(--ink);
 }
 
@@ -38,7 +39,7 @@
     background: var(--paper);
     color: var(--ink);
     border-bottom: 2px solid var(--ink);
-    font-family: var(--display);
+    font-family: var(--font-body);
 }
 
 .site-header .site-nav {
@@ -62,8 +63,9 @@
     box-shadow: 3px 3px 0 var(--ink);
     background: var(--lavender);
     color: var(--accent-ink);
+    font-family: var(--font-heading);
     font-size: 1.25rem;
-    font-weight: 700;
+    font-weight: 800;
     white-space: nowrap;
 }
 
@@ -137,15 +139,15 @@
     --red: var(--pink-ink);
     --cyan: var(--teal-ink);
     background: var(--paper);
-    font-family: var(--display);
+    font-family: var(--font-body);
 }
 
-.project-page h1, .project-page h2, .project-page h3 {
-    font-family: var(--display);
-    font-weight: 700;
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    font-weight: 800;
 }
 
-.speed-page h1 { font-family: "Barlow Condensed", var(--display); }
+h1 { font-stretch: 90%; }
 
 .project-page .card, .project-page .details {
     border: 2px solid var(--ink);
