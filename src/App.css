@@ -10,8 +10,8 @@
     --color-base-content: var(--ink);
     --color-primary: var(--purple);
     --color-primary-content: var(--paper);
-    --color-secondary: var(--purple);
-    --color-accent: var(--purple);
+    --color-secondary: var(--pink-ink);
+    --color-accent: var(--teal-ink);
     --radius-field: 0;
     --radius-box: 0;
     --radius-selector: 0;
@@ -29,8 +29,11 @@ body {
 }
 
 #hero {
-    background-image: radial-gradient(color-mix(in srgb, var(--ink) 20%, transparent) 1px, transparent 1px);
-    background-size: 20px 20px;
+    --grid-line: color-mix(in srgb, var(--purple) 16%, transparent);
+    background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 24px 24px;
 }
 
 #root main > section + section, #root footer { border-top: 2px solid var(--ink); }
@@ -42,13 +45,14 @@ body {
 }
 
 .hero-portrait {
-    background: var(--lavender);
+    background: var(--pink);
+    box-shadow: var(--hard-shadow), 9px 9px 0 var(--teal);
     padding: .65rem;
     width: min(100%, 25rem);
     transform: rotate(2deg);
 }
 
-.hero-portrait img { border: 2px solid #211b2c; }
+.hero-portrait img { border: 2px solid var(--accent-ink); }
 
 .hero-copy h1 {
     font-size: clamp(2.45rem, 8vw, 6rem);
@@ -68,10 +72,25 @@ body {
 
 #root .btn-primary, #root .btn:hover {
     background: var(--yellow);
-    color: #211b2c;
+    color: var(--accent-ink);
 }
 
-#root .badge { background: var(--mint); color: #211b2c; }
+.chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.5rem;
+    padding: .125rem .5rem;
+    border: 1px solid var(--ink);
+    border-radius: 0;
+    background: var(--chip-background, var(--lavender));
+    color: var(--accent-ink);
+    font-size: .875rem;
+    line-height: 1.25;
+}
+
+.chip-pink { --chip-background: var(--pink); }
+.chip-teal { --chip-background: var(--teal); }
+.chip-yellow { --chip-background: var(--yellow); }
 
 #root main p, #root footer p { color: var(--muted-ink); }
 #root main .hero-role { color: var(--ink); }

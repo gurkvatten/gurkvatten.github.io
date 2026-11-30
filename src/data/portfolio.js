@@ -350,28 +350,28 @@ export const skillCategories = {
     mobile: {
         items: ['Swift', 'SwiftUI', 'Kotlin', 'Flutter', 'iOS', 'Android'],
         headingClass: 'text-primary',
-        pillClass: 'bg-primary/10 text-primary border border-primary/25',
+        chipClass: '',
     },
     web: {
         items: ['React', 'Tailwind CSS', 'Node.js', 'HTML/CSS'],
         headingClass: 'text-secondary',
-        pillClass: 'bg-secondary/10 text-secondary border border-secondary/25',
+        chipClass: 'chip-pink',
     },
     backend: {
         items: ['Java', 'SQL', 'REST APIs'],
         headingClass: 'text-accent',
-        pillClass: 'bg-accent/10 text-accent border border-accent/25',
+        chipClass: 'chip-teal',
     },
     tools: {
         items: ['Docker', 'CI/CD', 'Git', 'Xcode', 'Android Studio'],
         headingClass: 'text-base-content/45',
-        pillClass: 'bg-base-content/5 text-base-content/55 border border-base-content/15',
+        chipClass: 'chip-yellow',
     },
 };
 export const typeStyle = {
-    education: 'bg-primary/10 text-primary border border-primary/30',
-    work: 'bg-secondary/10 text-secondary border border-secondary/30',
-    milestone: 'bg-accent/10 text-accent border border-accent/30',
+    education: '',
+    work: 'chip-pink',
+    milestone: 'chip-teal',
 };
 export const typeLabel = {
     sv: {

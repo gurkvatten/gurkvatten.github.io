@@ -21,7 +21,7 @@ export default function NewsView({ lang }) {
                         <div key={title} className="portfolio-card p-5 hover:border-primary/25 transition-colors duration-200">
                             <div className="flex items-start justify-between gap-4 mb-3">
                                 <h3 className="font-bold text-base leading-snug">{title}</h3>
-                                <span className="shrink-0 text-xs font-mono text-primary bg-primary/8 px-2 py-0.5 rounded-full border border-primary/20">
+                                <span className="chip chip-yellow shrink-0 font-mono">
                                     {date}
                                 </span>
                             </div>

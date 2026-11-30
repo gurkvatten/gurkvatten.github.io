@@ -13,14 +13,14 @@ export default function SkillsView({ lang }) {
                 </div>
 
                 <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    {Object.entries(skillCategories).map(([category, { items, headingClass, pillClass }]) => (
+                    {Object.entries(skillCategories).map(([category, { items, headingClass, chipClass }]) => (
                         <div key={category} className="portfolio-card p-5">
                             <h3 className={`text-xs font-bold uppercase tracking-widest mb-4 ${headingClass}`}>
                                 {skills.cats[category]}
                             </h3>
                             <div className="flex flex-wrap gap-2">
                                 {items.map((skill) => (
-                                    <span key={skill} className={`text-xs font-medium px-2.5 py-1 rounded-full ${pillClass}`}>
+                                    <span key={skill} className={`chip font-medium ${chipClass}`}>
                                         {skill}
                                     </span>
                                 ))}
