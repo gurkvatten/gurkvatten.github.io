@@ -29,11 +29,12 @@ body {
 }
 
 #hero {
+    --hero-grid-size: 24px;
     --grid-line: color-mix(in srgb, var(--purple) 16%, transparent);
     background-image:
         linear-gradient(var(--grid-line) 1px, transparent 1px),
         linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-    background-size: 24px 24px;
+    background-size: var(--hero-grid-size) var(--hero-grid-size);
 }
 
 .profile-sections { display: contents; }
@@ -117,12 +118,36 @@ body {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+    #hero {
+        animation: hero-grid-drift 4.5s ease-out;
+    }
+
     .hero-portrait {
-        animation: hero-frame-settle 580ms cubic-bezier(.2, .75, .35, 1);
+        animation: hero-frame-settle 1.4s cubic-bezier(.2, .75, .35, 1);
     }
 
     .hero-copy h1 .text-primary {
-        animation: hero-color-align 480ms ease-out;
+        animation: hero-color-align 1.2s ease-out;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+    .hero-portrait img {
+        transition: transform 450ms ease-out;
+    }
+
+    .hero-portrait:hover img {
+        transform: translate(3px, 3px) scale(.985);
+    }
+}
+
+@keyframes hero-grid-drift {
+    from {
+        background-position: var(--hero-grid-size) var(--hero-grid-size);
+    }
+
+    to {
+        background-position: 0 0;
     }
 }
 
