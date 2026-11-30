@@ -4,7 +4,7 @@ import { content, DREAMS_OF_SPEED } from '../data/portfolio';
 
 // eslint-disable-next-line react/prop-types
 export default function Navbar({ lang, onToggleLang }) {
-    const t = content[lang].nav;
+    const labels = content[lang].nav;
     const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'neo-dark');
     const [menuOpen, setMenuOpen] = useState(false);
     const menuButton = useRef(null);
@@ -19,32 +19,51 @@ export default function Navbar({ lang, onToggleLang }) {
     };
 
     const sections = [
-        ['#skills', t.skills], ['#timeline', t.timeline],
-        ['#news', t.news], ['#projekt', t.project],
+        ['#skills', labels.skills], ['#timeline', labels.timeline],
+        ['#news', labels.news], ['#projekt', labels.project],
     ];
 
+    const closeMenu = () => setMenuOpen(false);
+
+    const handleKeyDown = (event) => {
+        if (event.key === 'Escape' && menuOpen) {
+            closeMenu();
+            menuButton.current?.focus();
+        }
+    };
+
     return (
-        <header className="site-header" onKeyDown={(event) => {
-            if (event.key === 'Escape' && menuOpen) {
-                setMenuOpen(false);
-                menuButton.current?.focus();
-            }
-        }}>
-            <nav className="site-nav" aria-label={t.navigation}>
-                <a className="site-brand" href="#hero" aria-label={t.home} onClick={() => setMenuOpen(false)}>JK<span>Portfolio</span></a>
+        <header className="site-header" onKeyDown={handleKeyDown}>
+            <nav className="site-nav" aria-label={labels.navigation}>
+                <a className="site-brand" href="#hero" aria-label={labels.home} onClick={closeMenu}>
+                    JK<span>Portfolio</span>
+                </a>
                 <ul id="site-links" className="site-links" data-open={menuOpen}>
-                    <li><a href="#hero" aria-current="page" onClick={() => setMenuOpen(false)}>{t.home}</a></li>
+                    <li><a href="#hero" aria-current="page" onClick={closeMenu}>{labels.home}</a></li>
                     <li><a href={DREAMS_OF_SPEED}>Dreams of Speed</a></li>
-                    <li><a href="/garagiste/support/">{t.support}</a></li>
-                    <li><a href="/garagiste/privacy/">{t.privacy}</a></li>
+                    <li><a href="/garagiste/support/">{labels.support}</a></li>
+                    <li><a href="/garagiste/privacy/">{labels.privacy}</a></li>
                 </ul>
                 <div className="site-tools">
-                    <button className="site-control" onClick={toggleTheme} aria-label={t.themeAria} aria-pressed={dark}>{dark ? <FaSun /> : <FaMoon />}</button>
-                    <button className="site-control" onClick={onToggleLang} aria-label={t.langAria}>{t.langLabel}</button>
-                    <button className="site-control site-menu" ref={menuButton} onClick={() => setMenuOpen(!menuOpen)} aria-controls="site-links" aria-expanded={menuOpen} aria-label={menuOpen ? t.closeMenu : t.menuAria}>{menuOpen ? <FaTimes /> : <FaBars />}</button>
+                    <button className="site-control" onClick={toggleTheme} aria-label={labels.themeAria} aria-pressed={dark}>
+                        {dark ? <FaSun /> : <FaMoon />}
+                    </button>
+                    <button className="site-control" onClick={onToggleLang} aria-label={labels.langAria}>
+                        {labels.langLabel}
+                    </button>
+                    <button
+                        className="site-control site-menu"
+                        ref={menuButton}
+                        onClick={() => setMenuOpen(!menuOpen)}
+                        aria-controls="site-links"
+                        aria-expanded={menuOpen}
+                        aria-label={menuOpen ? labels.closeMenu : labels.menuAria}
+                    >
+                        {menuOpen ? <FaTimes /> : <FaBars />}
+                    </button>
                 </div>
             </nav>
-            <nav className="section-nav" aria-label={t.sections}>
+            <nav className="section-nav" aria-label={labels.sections}>
                 {sections.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
             </nav>
         </header>
