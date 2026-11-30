@@ -21,7 +21,8 @@ export const content = {
             home: 'Hem',
             skills: 'Färdigheter',
             timeline: 'Erfarenhet',
-            news: 'Nyheter',
+            news: 'Vad jag gör nu',
+            blog: 'Blogg',
             project: 'Projekt',
             themeAria: 'Växla tema',
             langAria: 'Byt språk till engelska',
@@ -89,34 +90,8 @@ export const content = {
         news: {
             titleLead: 'Nyheter &',
             titleHighlight: 'vad jag gör nu',
-            updated: 'Senast uppdaterad: Mars 2026',
-            updates: [
-                {
-                    date: 'Mar 2026',
-                    title: 'Javaverktyg och byggmiljöer klar',
-                    body: 'Färdig med kursen Javaverktyg och byggmiljöer.',
-                },
-                {
-                    date: 'Apr 2026',
-                    title: 'Garagiste finns nu i App Store!',
-                    body: 'Spelet är nu officiellt ute i App Store. Ladda ner och kör!',
-                },
-                {
-                    date: 'Jan 2026',
-                    title: 'Utveckling mot databaser avslutad',
-                    body: 'Avslutade kursen Utveckling mot databaser och har byggt upp en stabil grund i databaser och SQL.',
-                },
-                {
-                    date: 'Nov 2025',
-                    title: 'Javautveckling klar',
-                    body: 'Jag har avslutat kursen Javautveckling och stärkts i allt från OOP till strukturerad problemlösning.',
-                },
-                {
-                    date: 'Okt 2025',
-                    title: 'Bygger Racing-manager i SwiftUI',
-                    body: 'Jag implementerar ett system för biluppgraderingar och förarhantering. Fokus på mer interaktivt UI.',
-                },
-            ],
+            archive: 'Alla inlägg',
+            read: 'Läs inlägget',
         },
         project: {
             titleLead: 'Garagiste',
@@ -185,7 +160,8 @@ export const content = {
             home: 'Home',
             skills: 'Skills',
             timeline: 'Experience',
-            news: 'News',
+            news: 'What I’m working on',
+            blog: 'Blog',
             project: 'Project',
             themeAria: 'Toggle theme',
             langAria: 'Byt språk till svenska',
@@ -253,34 +229,8 @@ export const content = {
         news: {
             titleLead: 'News &',
             titleHighlight: "what I'm working on",
-            updated: 'Last updated: Mars 2026',
-            updates: [
-                {
-                    date: 'Mar 2026',
-                    title: 'Javaverktyg och byggmiljöer done',
-                    body: 'Im done with the course Javaverktyg och byggmiljöer.',
-                },
-                {
-                    date: 'Apr 2026',
-                    title: 'Garagiste is now on the App Store!',
-                    body: 'The game is officially live on the App Store. Download it and race to the top!',
-                },
-                {
-                    date: 'Jan 2026',
-                    title: 'Database Development completed',
-                    body: 'Finished the Database Development course and built a solid foundation in databases and SQL.',
-                },
-                {
-                    date: 'Nov 2025',
-                    title: 'Java development completed',
-                    body: 'Completed the Java Development course and strengthened everything from OOP to structured problem solving.',
-                },
-                {
-                    date: 'Oct 2025',
-                    title: 'Building a racing manager in SwiftUI',
-                    body: 'Implementing a system for car upgrades and driver management, focusing on clearer and more interactive UI.',
-                },
-            ],
+            archive: 'All posts',
+            read: 'Read the post',
         },
         project: {
             titleLead: 'Garagiste',

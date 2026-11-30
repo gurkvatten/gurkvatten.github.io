@@ -3,10 +3,12 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite'
+import blog from './blog/vite-blog.js';
 
 export default defineConfig({
     plugins: [
         react(),
+        blog(),
         tailwindcss({
             // LÄGG TILL DENNA 'content' SEKTION
             content: [

@@ -40,6 +40,7 @@ export default function Navbar({ lang, onToggleLang }) {
                 </a>
                 <ul id="site-links" className="site-links" data-open={menuOpen}>
                     <li><a href="#hero" aria-current="page" onClick={closeMenu}>{labels.home}</a></li>
+                    <li><a href={lang === 'sv' ? '/blogg/' : '/blogg/en/'}>{labels.blog}</a></li>
                     <li><a href={DREAMS_OF_SPEED}>Dreams of Speed</a></li>
                     <li><a href="/garagiste/support/">{labels.support}</a></li>
                     <li><a href="/garagiste/privacy/">{labels.privacy}</a></li>
