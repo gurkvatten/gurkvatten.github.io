@@ -7,8 +7,20 @@ const markdown = new MarkdownIt();
 const escape = markdown.utils.escapeHtml;
 const metadataModule = 'virtual:blog-posts';
 const locales = {
-    sv: { archive: '/blogg/', heading: 'Blogg', allPosts: 'Alla inlägg' },
-    en: { archive: '/blogg/en/', heading: 'Blog', allPosts: 'All posts' },
+    sv: {
+        archive: '/blogg/',
+        heading: 'Blogg',
+        allPosts: '← Alla inlägg',
+        backHome: '← Till skrivbordet',
+        statusPosts: 'inlägg',
+    },
+    en: {
+        archive: '/blogg/en/',
+        heading: 'Blog',
+        allPosts: '← All posts',
+        backHome: '← Back to desktop',
+        statusPosts: 'posts',
+    },
 };
 
 function readPosts() {
@@ -32,7 +44,7 @@ function readPosts() {
             const excerpt = tokens[firstParagraph + 1].children.map((token) => token.content).join('');
             const translations = posts.get(slug) ?? {};
             if (translations[lang]) throw new Error(`Duplicate blog slug: ${lang}/${slug}`);
-            translations[lang] = { lang, date, title: title.trim(), excerpt, html: markdown.render(body) };
+            translations[lang] = { slug, lang, date, title: title.trim(), excerpt, html: markdown.render(body) };
             posts.set(slug, translations);
         }
     }
@@ -45,13 +57,14 @@ function readPosts() {
                 ...(post.date.length === 10 && { day: 'numeric' }),
                 timeZone: 'UTC',
             }).format(new Date(post.date));
-            return { ...post, label, href: `${archive}${slug}/` };
+            return { ...post, slug, label, href: `${archive}${slug}/` };
         }).sort((a, b) => b.date.localeCompare(a.date) || a.href.localeCompare(b.href));
         return [lang, articles];
     }));
 }
 
-function renderPage(lang, title, main) {
+function renderPage(lang, title, windowTitle, statusLeft, main) {
+    const { backHome } = locales[lang];
     return `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -67,7 +80,21 @@ function renderPage(lang, title, main) {
 <body class="project-page">
     <header class="site-header"><portfolio-header></portfolio-header></header>
     <main class="site-grid blog-main">
-        ${main}
+        <div class="sub-window">
+            <div class="sub-window-titlebar">
+                <a class="sub-window-close" href="/" aria-label="${escape(backHome)}" title="${escape(backHome)}"></a>
+                <div class="sub-window-pinstripes" aria-hidden="true"></div>
+                <span class="sub-window-title">${escape(windowTitle)}</span>
+                <div class="sub-window-pinstripes" aria-hidden="true"></div>
+            </div>
+            <div class="sub-window-body">
+                ${main}
+            </div>
+            <div class="sub-window-statusbar">
+                <span>${escape(statusLeft)}</span>
+                <a href="/">${escape(backHome)}</a>
+            </div>
+        </div>
     </main>
 </body>
 </html>`;
@@ -76,25 +103,48 @@ function renderPage(lang, title, main) {
 function renderPages(posts) {
     const pages = new Map();
     for (const [lang, articles] of Object.entries(posts)) {
-        const { archive, heading, allPosts } = locales[lang];
+        const { archive, heading, allPosts, backHome, statusPosts } = locales[lang];
         const entries = articles.map(({ lang: articleLang, title, href, date, label, excerpt }) => `
-            <li class="section-card blog-card">
+            <li class="blog-card">
                 <time datetime="${date}">${label}</time>
                 <h2 lang="${articleLang}"><a href="${href}">${escape(title)}</a></h2>
                 <p lang="${articleLang}">${escape(excerpt)}</p>
             </li>`).join('');
-        pages.set(archive, renderPage(lang, heading, `<header class="section-card"><h1>${heading}</h1></header><ul class="blog-list">${entries}</ul>`));
+        pages.set(
+            archive,
+            renderPage(
+                lang,
+                heading,
+                `${heading} — Johan Karlsson`,
+                `${articles.length} ${statusPosts}`,
+                `<div class="blog-back-row">
+                    <h1 style="margin:0">${heading}</h1>
+                    <a class="sub-btn alt" href="/">${backHome}</a>
+                </div>
+                <ul class="blog-list">${entries}</ul>`,
+            ),
+        );
 
         for (const post of articles) {
-            pages.set(post.href, renderPage(lang, post.title, `
-                <article class="section-card">
-                    <a class="blog-back" href="${archive}">${allPosts}</a>
-                    <header class="blog-heading">
-                        <time datetime="${post.date}">${post.label}</time>
-                        <h1 lang="${post.lang}">${escape(post.title)}</h1>
-                    </header>
-                    <div class="blog-prose" lang="${post.lang}">${post.html}</div>
-                </article>`));
+            pages.set(
+                post.href,
+                renderPage(
+                    lang,
+                    post.title,
+                    post.title,
+                    `${post.label} · Johan Karlsson`,
+                    `<article>
+                        <div class="blog-back-row">
+                            <a class="sub-btn alt" href="${archive}">${allPosts}</a>
+                        </div>
+                        <header class="blog-heading">
+                            <time datetime="${post.date}">${post.label}</time>
+                            <h1 lang="${post.lang}">${escape(post.title)}</h1>
+                        </header>
+                        <div class="blog-prose" lang="${post.lang}">${post.html}</div>
+                    </article>`,
+                ),
+            );
         }
     }
     return pages;
@@ -108,10 +158,7 @@ export default function blog() {
         },
         load(id) {
             if (id !== '\0' + metadataModule) return;
-            const posts = Object.fromEntries(Object.entries(readPosts()).map(([lang, articles]) => [
-                lang, articles.map(({ html, ...summary }) => summary),
-            ]));
-            return `export default ${JSON.stringify(posts)};`;
+            return `export default ${JSON.stringify(readPosts())};`;
         },
         generateBundle() {
             for (const [route, html] of renderPages(readPosts())) {

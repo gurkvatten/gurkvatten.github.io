@@ -1,34 +1,39 @@
+/* eslint-disable react/prop-types */
 import { content, skillCategories } from '../data/portfolio';
 
-// eslint-disable-next-line react/prop-types
+const categoryTone = {
+    mobile: 'tone-blue',
+    web: 'tone-rose',
+    backend: 'tone-green',
+    tools: 'tone-amber',
+};
+
 export default function SkillsView({ lang }) {
     const skills = content[lang].skills;
 
     return (
-        <section id="skills" className="py-14 md:py-20 bg-base-200/30">
-            <div className="max-w-6xl mx-auto px-5">
-                <div className="mb-12">
-                    <h2 className="text-4xl md:text-5xl font-black tracking-tight">{skills.title}</h2>
-                    <p className="text-base-content/45 mt-3 text-lg">{skills.body}</p>
-                </div>
-
-                <div className="skills-grid grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    {Object.entries(skillCategories).map(([category, { items, headingClass, chipClass }]) => (
-                        <div key={category} className="portfolio-card p-5">
-                            <h3 className={`text-xs font-bold uppercase tracking-widest mb-4 ${headingClass}`}>
-                                {skills.cats[category]}
-                            </h3>
-                            <div className="flex flex-wrap gap-2">
-                                {items.map((skill) => (
-                                    <span key={skill} className={`chip font-medium ${chipClass}`}>
-                                        {skill}
-                                    </span>
-                                ))}
-                            </div>
-                        </div>
-                    ))}
-                </div>
+        <div className="desk-pane-pad">
+            <div className="desk-section-header">
+                <h2 className="desk-section-title">{skills.title}</h2>
+                <p className="desk-section-lead">{skills.body}</p>
             </div>
-        </section>
+
+            <div className="desk-skills-grid">
+                {Object.entries(skillCategories).map(([category, { items }]) => (
+                    <fieldset key={category} className="desk-groupbox">
+                        <legend className={`desk-groupbox-legend ${categoryTone[category] || ''}`}>
+                            {skills.cats[category]}
+                        </legend>
+                        <div className="desk-chip-wrap">
+                            {items.map((skill) => (
+                                <span key={skill} className={`desk-chip ${categoryTone[category] || ''}`}>
+                                    {skill}
+                                </span>
+                            ))}
+                        </div>
+                    </fieldset>
+                ))}
+            </div>
+        </div>
     );
 }

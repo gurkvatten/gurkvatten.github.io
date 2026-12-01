@@ -1,38 +1,43 @@
-const savedTheme = localStorage.getItem('theme');
-document.documentElement.dataset.theme =
-    savedTheme === 'neo-dark' || savedTheme === 'apex' ? 'neo-dark' : 'neo-light';
+(function initializePortfolioTheme() {
+    const darkThemeIds = new Set(['graphite-dark', 'midnight-amber', 'terminal-green']);
+    const validThemeIds = new Set([
+        'classic-blue',
+        'sunny-retro',
+        'seafoam',
+        'sage',
+        'terracotta',
+        'lavender',
+        'graphite-dark',
+        'midnight-amber',
+        'terminal-green',
+    ]);
 
-function initializeGridParallax() {
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const root = document.documentElement;
-    let frame = null;
+    const savedPortfolioTheme = localStorage.getItem('portfolio-theme');
+    const savedLegacyTheme = localStorage.getItem('theme');
 
-    const updateOffset = () => {
-        frame = null;
-        // Offset part of the page scroll so the grid moves more slowly than the cards.
-        root.style.setProperty('--site-grid-offset', `${window.scrollY * 0.32}px`);
-    };
+    let themeId = 'classic-blue';
+    if (savedPortfolioTheme && validThemeIds.has(savedPortfolioTheme)) {
+        themeId = savedPortfolioTheme;
+    } else if (savedLegacyTheme === 'neo-dark' || savedLegacyTheme === 'apex') {
+        themeId = 'graphite-dark';
+    }
 
-    const onScroll = () => {
-        if (frame === null) frame = window.requestAnimationFrame(updateOffset);
-    };
+    const mode = darkThemeIds.has(themeId) ? 'neo-dark' : 'neo-light';
+    document.documentElement.dataset.theme = mode;
+    document.documentElement.dataset.portfolioTheme = themeId;
 
-    const syncMotionPreference = () => {
-        if (reducedMotion.matches) {
-            window.removeEventListener('scroll', onScroll);
-            window.removeEventListener('pageshow', onScroll);
-            if (frame !== null) window.cancelAnimationFrame(frame);
-            frame = null;
-            root.style.removeProperty('--site-grid-offset');
+    window.applyPortfolioTheme = function applyPortfolioTheme(nextThemeId) {
+        const safeId = validThemeIds.has(nextThemeId) ? nextThemeId : 'classic-blue';
+        const nextMode = darkThemeIds.has(safeId) ? 'neo-dark' : 'neo-light';
+        document.documentElement.dataset.theme = nextMode;
+        document.documentElement.dataset.portfolioTheme = safeId;
+        localStorage.setItem('theme', nextMode);
+        localStorage.setItem('portfolio-theme', safeId);
+        if (nextMode === 'neo-dark') {
+            localStorage.setItem('portfolio-last-dark', safeId);
         } else {
-            window.addEventListener('scroll', onScroll, { passive: true });
-            window.addEventListener('pageshow', onScroll);
-            onScroll();
+            localStorage.setItem('portfolio-last-light', safeId);
         }
+        window.dispatchEvent(new CustomEvent('portfolio-theme-change', { detail: { themeId: safeId, mode: nextMode } }));
     };
-
-    reducedMotion.addEventListener('change', syncMotionPreference);
-    syncMotionPreference();
-}
-
-initializeGridParallax();
+})();

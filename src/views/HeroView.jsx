@@ -1,31 +1,73 @@
+/* eslint-disable react/prop-types */
 import { FaEnvelope, FaGithub, FaLinkedin } from 'react-icons/fa';
 import { content, EMAIL, GITHUB, LINKEDIN, profilBild } from '../data/portfolio';
+import { ExperienceIcon, FolderIcon } from '../components/DesktopIcons';
 
-// eslint-disable-next-line react/prop-types
-export default function HeroView({ lang }) {
+export default function HeroView({ lang, isMobile = false, onOpenWindow }) {
     const t = content[lang].hero;
+    const projectBtnLabel = lang === 'sv'
+        ? 'Utforska Garagiste Racing Manager'
+        : 'Explore Garagiste Racing Manager';
+    const experienceBtnLabel = lang === 'sv'
+        ? 'Visa färdigheter & erfarenhet'
+        : 'View skills & experience';
 
     return (
-        <section id="hero">
-            <div className="hero-layout max-w-6xl mx-auto px-5 py-12 md:py-24 grid md:grid-cols-[3fr_2fr] gap-10 items-center">
-                <div className="hero-copy p-5 sm:p-9">
-                    <span className="chip chip-lcd-highlight font-bold mb-5">{t.available}</span>
-                    <h1 className="font-bold mb-4">
-                        <span className="block">{t.firstName}</span>
-                        <span className="block text-primary">{t.lastName}</span>
-                    </h1>
-                    <p className="hero-role text-xl md:text-2xl font-bold mb-3">{t.titleRole}</p>
-                    <p className="leading-relaxed mb-7 max-w-lg">{t.body}</p>
-                    <div className="flex flex-wrap gap-3">
-                        <a href={EMAIL} className="btn btn-primary"><FaEnvelope size={13} /> {t.ctaContact}</a>
-                        <a href={GITHUB} target="_blank" rel="noopener noreferrer" className="btn"><FaGithub size={13} /> {t.ctaGithub}</a>
-                        <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="btn"><FaLinkedin size={13} /> {t.ctaLinkedin}</a>
-                    </div>
+        <div className="desk-welcome-layout">
+            <div className="desk-welcome-photo-col">
+                <div className="desk-photo-frame">
+                    <img src={profilBild} alt="Johan Karlsson" className="desk-portrait-img" />
                 </div>
-                <div className="hero-portrait mx-auto">
-                    <img src={profilBild} alt="Johan Karlsson" className="w-full aspect-square object-cover" />
+                <div className="desk-status-badge">
+                    <span className="desk-status-led" aria-hidden="true" />
+                    <span>{t.available}</span>
                 </div>
             </div>
-        </section>
+
+            <div className="desk-welcome-copy-col">
+                <h1 className="desk-welcome-heading">
+                    {t.firstName} {t.lastName}
+                </h1>
+                <p className="desk-welcome-role">{t.titleRole}</p>
+                <hr className="desk-divider" />
+                <p className="desk-welcome-body">{t.body}</p>
+
+                <div className="desk-welcome-links">
+                    <a href={EMAIL} className="desk-btn desk-btn-primary">
+                        <FaEnvelope size={13} /> {t.ctaContact}
+                    </a>
+                    <a href={GITHUB} target="_blank" rel="noopener noreferrer" className="desk-btn">
+                        <FaGithub size={13} /> {t.ctaGithub}
+                    </a>
+                    <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="desk-btn">
+                        <FaLinkedin size={13} /> {t.ctaLinkedin}
+                    </a>
+                </div>
+
+                {onOpenWindow && (
+                    <div className="desk-welcome-launchers">
+                        <button
+                            type="button"
+                            className="desk-launcher-btn desk-launcher-accent"
+                            onClick={() => onOpenWindow('projekt')}
+                        >
+                            <FolderIcon size={20} />
+                            <span>{projectBtnLabel}</span>
+                        </button>
+                        <button
+                            type="button"
+                            className="desk-launcher-btn"
+                            onClick={() => {
+                                onOpenWindow('skills');
+                                if (!isMobile) onOpenWindow('timeline');
+                            }}
+                        >
+                            <ExperienceIcon size={20} />
+                            <span>{experienceBtnLabel}</span>
+                        </button>
+                    </div>
+                )}
+            </div>
+        </div>
     );
 }

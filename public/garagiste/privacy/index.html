@@ -4,209 +4,209 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Garagiste – Privacy Policy</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="stylesheet" href="/site.css" />
+    <script src="/theme.js"></script>
+    <script type="module" src="/site-header.js"></script>
     <style>
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-        body {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            color: var(--ink);
-        }
-
-        main { --section-max-width: 49rem; }
-        .policy {
-            font-size: 1.0625rem;
-            line-height: 1.7;
-        }
+        main { --section-max-width: 52rem; }
+        .policy { font-size: 1rem; line-height: 1.7; }
 
         .eyebrow {
             display: inline-block;
-            margin-bottom: 1rem;
-            padding: .25rem .5rem;
-            border: 1px solid var(--ink);
-            background: var(--shell-gray);
-            color: var(--on-shell);
-            font-size: .875rem;
-            font-weight: 700;
+            margin-bottom: .75rem;
+            padding: 3px 9px;
+            border: 1px solid var(--desk-border);
+            border-radius: 4px;
+            background: var(--desk-accent-soft);
+            color: var(--desk-accent);
+            font: 700 11.5px/1.2 var(--font-mono);
+            text-transform: uppercase;
+            letter-spacing: .08em;
         }
 
         h1 {
-            margin-bottom: .5rem;
-            font-size: clamp(2.25rem, 6vw, 4rem);
-            line-height: 1.05;
-            letter-spacing: -.045em;
+            margin: 0 0 .35rem;
+            font-size: clamp(2rem, 5vw, 3.1rem);
+            line-height: 1.08;
         }
 
         .updated {
-            margin-bottom: 2rem;
-            color: var(--muted-ink);
-            font-size: .875rem;
+            margin: 0 0 1.5rem;
+            color: var(--desk-muted);
+            font-family: var(--font-mono);
+            font-size: 12px;
         }
 
         .highlight-card {
             display: flex;
             align-items: flex-start;
             gap: .75rem;
-            margin-bottom: 2.5rem;
-            padding: clamp(1rem, 4vw, 1.5rem);
-            background: var(--lcd-highlight);
-            color: var(--on-shell);
+            margin-bottom: 1.75rem;
+            padding: 14px 16px;
+            background: var(--desk-accent-soft);
+            border: 1.5px solid var(--desk-border);
+            border-radius: 6px;
+            color: var(--desk-ink);
         }
 
         .highlight-card strong { display: block; margin-bottom: .25rem; }
+        .highlight-card p { margin: 0; font-size: .95rem; }
 
-        main section + section { margin-top: 2rem; }
+        .policy section + section { margin-top: 1.5rem; }
 
-        main h2 {
-            margin-bottom: .65rem;
-            padding-top: .75rem;
-            border-top: 2px solid var(--ink);
-            font-size: 1.25rem;
+        .policy h2 {
+            margin: 0 0 .5rem;
+            padding-top: .85rem;
+            border-top: 1px solid var(--desk-chrome-dark);
+            font-family: var(--font-body);
+            font-size: 1.05rem;
+            font-weight: 700;
             line-height: 1.3;
         }
 
-        main section p + p { margin-top: .75rem; }
+        .policy section p { margin: 0; color: var(--desk-muted); font-size: .95rem; }
+        .policy section p + p { margin-top: .7rem; }
+        .policy strong { color: var(--desk-ink); }
 
-        .contact-link, footer a {
-            color: var(--link-ink);
+        .contact-link {
+            color: var(--desk-accent);
             font-weight: 600;
             text-underline-offset: .18em;
             overflow-wrap: anywhere;
         }
-
-        footer {
-            border-top: 2px solid var(--ink);
-            padding: 1.5rem 1.25rem;
-            text-align: center;
-            color: var(--muted-ink);
-            font-size: .875rem;
-        }
     </style>
-    <link rel="stylesheet" href="/site.css">
-    <script src="/theme.js"></script>
-    <script type="module" src="/site-header.js"></script>
 </head>
 <body class="project-page">
 
 <header class="site-header"><portfolio-header></portfolio-header></header>
 
 <main class="site-grid">
-    <article class="section-card policy">
-        <p class="eyebrow">Garagiste – Racing Manager</p>
-        <h1>Privacy Policy</h1>
-        <p class="updated">Last updated: October 21, 2026</p>
-
-        <div class="card highlight-card">
-            <span aria-hidden="true">🔒</span>
-            <p>
-                <strong>Garagiste does not collect, store, or share any personal data.</strong>
-                No account is required. No analytics are gathered. No data ever leaves your device.
-            </p>
+    <div class="sub-window">
+        <div class="sub-window-titlebar">
+            <a class="sub-window-close" href="/" aria-label="Back to desktop" title="Back to desktop"></a>
+            <div class="sub-window-pinstripes" aria-hidden="true"></div>
+            <span class="sub-window-title">Garagiste – Privacy Policy</span>
+            <div class="sub-window-pinstripes" aria-hidden="true"></div>
         </div>
 
-        <section>
-            <h2>Information We Collect</h2>
-            <p>
-                We collect <strong>no information whatsoever</strong>.
-                Garagiste does not collect, transmit, or share any personal information,
-                usage data, device identifiers, or any other data from users.
-            </p>
-        </section>
+        <div class="sub-window-body">
+            <article class="policy">
+                <p class="eyebrow">Garagiste – Racing Manager</p>
+                <h1>Privacy Policy</h1>
+                <p class="updated">Last updated: October 21, 2026</p>
 
-        <section>
-            <h2>Scope</h2>
-            <p>
-                This privacy policy applies to the Garagiste – Racing Manager app on all
-                platforms where it is available, including iOS (App Store) and
-                Android (Google Play).
-            </p>
-        </section>
+                <div class="highlight-card">
+                    <span aria-hidden="true">🔒</span>
+                    <p>
+                        <strong>Garagiste does not collect, store, or share any personal data.</strong>
+                        No account is required. No analytics are gathered. No data ever leaves your device.
+                    </p>
+                </div>
 
-        <section>
-            <h2>Data Storage</h2>
-            <p>
-                All game data (your team, progress, and settings) is stored exclusively on
-                your local device. This data is yours and never leaves your device and is
-                never sent to us or to any server.
-            </p>
-            <p>
-                The only exception is your device's own system backup, if you have it
-                turned on: on iOS this is Apple's iCloud backup, and on Android this is
-                Google's Android backup service. These backups are handled entirely by
-                Apple or Google under their own privacy policies, and we have no access
-                to them.
-            </p>
-        </section>
+                <section>
+                    <h2>Information We Collect</h2>
+                    <p>
+                        We collect <strong>no information whatsoever</strong>.
+                        Garagiste does not collect, transmit, or share any personal information,
+                        usage data, device identifiers, or any other data from users.
+                    </p>
+                </section>
 
-        <section>
-            <h2>Permissions and Device Data</h2>
-            <p>
-                Garagiste does not access your contacts, location, camera, microphone,
-                photos, files, advertising ID, or any other personal or sensitive device
-                data.
-            </p>
-        </section>
+                <section>
+                    <h2>Scope</h2>
+                    <p>
+                        This privacy policy applies to the Garagiste – Racing Manager app on all
+                        platforms where it is available, including iOS (App Store) and
+                        Android (Google Play).
+                    </p>
+                </section>
 
-        <section>
-            <h2>Sharing of Data</h2>
-            <p>
-                Because no data is collected, no data is sold, shared with, or disclosed
-                to any third parties — including advertisers, analytics providers, or
-                data brokers.
-            </p>
-        </section>
+                <section>
+                    <h2>Data Storage</h2>
+                    <p>
+                        All game data (your team, progress, and settings) is stored exclusively on
+                        your local device. This data is yours and never leaves your device and is
+                        never sent to us or to any server.
+                    </p>
+                    <p>
+                        The only exception is your device's own system backup, if you have it
+                        turned on: on iOS this is Apple's iCloud backup, and on Android this is
+                        Google's Android backup service. These backups are handled entirely by
+                        Apple or Google under their own privacy policies, and we have no access
+                        to them.
+                    </p>
+                </section>
 
-        <section>
-            <h2>Deleting Your Data</h2>
-            <p>
-                All game data lives on your device. You can delete it at any time by
-                uninstalling the app, or on Android by clearing the app's storage in
-                your device settings.
-            </p>
-        </section>
+                <section>
+                    <h2>Permissions and Device Data</h2>
+                    <p>
+                        Garagiste does not access your contacts, location, camera, microphone,
+                        photos, files, advertising ID, or any other personal or sensitive device
+                        data.
+                    </p>
+                </section>
 
-        <section>
-            <h2>Third-Party Services</h2>
-            <p>
-                Garagiste does not integrate any third-party analytics, advertising,
-                tracking, or data collection services. There are no SDKs in the app
-                that collect data.
-            </p>
-        </section>
+                <section>
+                    <h2>Sharing of Data</h2>
+                    <p>
+                        Because no data is collected, no data is sold, shared with, or disclosed
+                        to any third parties — including advertisers, analytics providers, or
+                        data brokers.
+                    </p>
+                </section>
 
-        <section>
-            <h2>Children's Privacy</h2>
-            <p>
-                Because Garagiste collects no data at all, it is safe for users of all ages.
-                We do not knowingly collect information from children or anyone else.
-            </p>
-        </section>
+                <section>
+                    <h2>Deleting Your Data</h2>
+                    <p>
+                        All game data lives on your device. You can delete it at any time by
+                        uninstalling the app, or on Android by clearing the app's storage in
+                        your device settings.
+                    </p>
+                </section>
 
-        <section>
-            <h2>Changes to This Policy</h2>
-            <p>
-                If this policy ever changes — for example, if a feature is added that
-                involves data collection — this page will be updated and the
-                "Last updated" date above will reflect the change.
-            </p>
-        </section>
+                <section>
+                    <h2>Third-Party Services</h2>
+                    <p>
+                        Garagiste does not integrate any third-party analytics, advertising,
+                        tracking, or data collection services. There are no SDKs in the app
+                        that collect data.
+                    </p>
+                </section>
 
-        <section>
-            <h2>Contact</h2>
-            <p>
-                Questions about this privacy policy? Reach out at
-                <a href="mailto:johanwilhelmkarlsson@gmail.com" class="contact-link">johanwilhelmkarlsson@gmail.com</a>.
-            </p>
-        </section>
-    </article>
+                <section>
+                    <h2>Children's Privacy</h2>
+                    <p>
+                        Because Garagiste collects no data at all, it is safe for users of all ages.
+                        We do not knowingly collect information from children or anyone else.
+                    </p>
+                </section>
+
+                <section>
+                    <h2>Changes to This Policy</h2>
+                    <p>
+                        If this policy ever changes — for example, if a feature is added that
+                        involves data collection — this page will be updated and the
+                        "Last updated" date above will reflect the change.
+                    </p>
+                </section>
+
+                <section>
+                    <h2>Contact</h2>
+                    <p>
+                        Questions about this privacy policy? Reach out at
+                        <a href="mailto:johanwilhelmkarlsson@gmail.com" class="contact-link">johanwilhelmkarlsson@gmail.com</a>.
+                    </p>
+                </section>
+            </article>
+        </div>
+
+        <div class="sub-window-statusbar">
+            <span>© 2026 Johan Karlsson</span>
+            <a href="/garagiste/support/">Support</a>
+        </div>
+    </div>
 </main>
-
-<footer>
-    © 2026 Johan Karlsson · <a href="/garagiste/support/">Support</a>
-</footer>
 
 </body>
 </html>
