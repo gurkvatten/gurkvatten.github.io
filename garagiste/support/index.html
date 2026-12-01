@@ -1,169 +1,195 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Garagiste – Support</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="stylesheet" href="/site.css" />
+    <script src="/theme.js"></script>
+    <script type="module" src="/site-header.js"></script>
     <style>
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        main { --section-max-width: 54rem; }
 
-        body {
-            background: var(--bg);
-            color: var(--text);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
+        main {
+            --section-max-width: 56rem;
         }
 
-        a { color: var(--primary); text-decoration: none; }
-        a:hover { opacity: 0.75; }
-
-        main { --section-max-width: 56rem; }
-
         .eyebrow {
-            font-size: .875rem;
-            font-weight: 700;
+            display: inline-block;
+            padding: 3px 9px;
+            border: 1px solid var(--desk-border);
+            border-radius: 4px;
+            background: var(--desk-accent-soft);
+            color: var(--desk-accent);
+            font: 700 11.5px/1.2 var(--font-mono);
             text-transform: uppercase;
-            letter-spacing: 0.2em;
-            color: var(--primary);
-            margin-bottom: 0.75rem;
+            letter-spacing: .08em;
+            margin-bottom: .75rem;
         }
 
         h1 {
+            margin: 0 0 .75rem;
             font-size: clamp(2rem, 5vw, 3rem);
-            font-weight: 900;
-            letter-spacing: -0.02em;
-            line-height: 1.1;
-            margin-bottom: 1rem;
+            line-height: 1.08;
         }
 
         .intro {
-            color: var(--muted);
+            margin: 0;
+            color: var(--desk-muted);
             font-size: 1rem;
             line-height: 1.65;
-            max-width: 38rem;
+            max-width: 40rem;
         }
 
-        .section-card h2 {
+        .support-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            margin-top: 1.5rem;
+        }
+
+        .support-box {
+            padding: 16px 18px;
+            border: 1.5px solid var(--desk-border);
+            border-radius: 6px;
+            background: var(--desk-surface-alt);
+        }
+
+        .support-box h2 {
+            margin: 0 0 .5rem;
+            font-family: var(--font-body);
             font-size: 1rem;
             font-weight: 700;
-            margin-bottom: 0.5rem;
         }
 
-        .section-card p {
-            color: var(--muted);
-            font-size: 0.9rem;
+        .support-box p {
+            margin: 0;
+            color: var(--desk-muted);
+            font-size: .92rem;
             line-height: 1.6;
         }
 
-        .section-card .email-btn {
-            max-width: 100%;
-            overflow-wrap: anywhere;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
+        .support-actions {
             margin-top: 1rem;
-            padding: 0.55rem 1.1rem;
-            background: var(--primary);
-            color: #fff;
-            font-size: 0.85rem;
-            font-weight: 600;
-            transition: opacity 0.15s;
+            display: flex;
+            flex-wrap: wrap;
+            gap: .6rem;
         }
-        .section-card .email-btn:hover { opacity: 0.8; }
 
-        .faq-item { border-top: 1px solid var(--border); padding-top: 1.25rem; margin-top: 1.25rem; }
-        .faq-item:first-child { border-top: none; padding-top: 0; margin-top: 0; }
+        .faq-item {
+            border-top: 1px solid var(--desk-chrome-dark);
+            padding-top: 1rem;
+            margin-top: 1rem;
+        }
+        .faq-item:first-of-type { border-top: none; padding-top: 0; margin-top: .75rem; }
+
+        .faq-item {
+            border-top: 1px solid var(--border);
+            padding-top: 1.25rem;
+            margin-top: 1.25rem;
+        }
+
+        .faq-item:first-child {
+            border-top: none;
+            padding-top: 0;
+            margin-top: 0;
+        }
 
         .faq-item h3 {
-            font-size: 0.95rem;
+            margin: 0 0 .35rem;
+            font-family: var(--font-body);
+            font-size: .95rem;
             font-weight: 700;
-            margin-bottom: 0.4rem;
+            color: var(--desk-ink);
         }
 
         .faq-item p {
-            color: var(--muted);
-            font-size: 0.875rem;
+            color: var(--desk-muted);
+            font-size: .88rem;
             line-height: 1.6;
         }
-
-        /* ── Footer ── */
-        footer {
-            border-top: 1px solid var(--border);
-            padding: 2rem 1.25rem;
-            text-align: center;
-            color: var(--faint);
-            font-size: 0.75rem;
-        }
     </style>
-    <link rel="stylesheet" href="/site.css">
-    <script src="/theme.js"></script>
-    <script type="module" src="/site-header.js"></script>
 </head>
+
 <body class="project-page">
 
-<header class="site-header"><portfolio-header></portfolio-header></header>
+    <header class="site-header"><portfolio-header></portfolio-header></header>
 
 <main class="site-grid">
-    <section class="section-card">
-        <p class="eyebrow">Garagiste – Racing Manager</p>
-        <h1>Support</h1>
-        <p class="intro">
-            Having trouble with Garagiste? I'm happy to help. Reach out via email
-            or check the FAQ below for quick answers.
-        </p>
-    </section>
-
-    <!-- Contact card -->
-    <div class="section-card">
-        <h2>Contact</h2>
-        <p>
-            Send me an email and I'll get back to you as soon as possible.
-            Please include a description of the issue and, if relevant,
-            which device and iOS version you're running.
-        </p>
-        <a href="mailto:johanwilhelmkarlsson@gmail.com" class="email-btn">
-            ✉ johanwilhelmkarlsson@gmail.com
-        </a>
-    </div>
-
-    <!-- FAQ -->
-    <div class="section-card">
-        <h2>Frequently Asked Questions</h2>
-
-        <div class="faq-item">
-            <h3>The app crashes on launch</h3>
-            <p>Try restarting your iPhone and relaunching the app.
-               If the issue persists, delete and reinstall from the App Store,
-               then contact me if it still happens.</p>
+    <div class="sub-window">
+        <div class="sub-window-titlebar">
+            <a class="sub-window-close" href="/" aria-label="Back to desktop" title="Back to desktop"></a>
+            <div class="sub-window-pinstripes" aria-hidden="true"></div>
+            <span class="sub-window-title">Garagiste – Support</span>
+            <div class="sub-window-pinstripes" aria-hidden="true"></div>
         </div>
 
-        <div class="faq-item">
-            <h3>My progress was lost</h3>
-            <p>Game data is stored locally on your device.
-               Make sure iCloud backups are enabled so your progress is
-               preserved if you switch phones.</p>
+        <div class="sub-window-body">
+            <section>
+                <p class="eyebrow">Garagiste – Racing Manager</p>
+                <h1>Support</h1>
+                <p class="intro">
+                    Having trouble with Garagiste? I'm happy to help. Reach out via email
+                    or check the FAQ below for quick answers.
+                </p>
+            </section>
+
+            <div class="support-stack">
+                <section class="support-box">
+                    <h2>Contact</h2>
+                    <p>
+                        Send me an email and I'll get back to you as soon as possible.
+                        Please include a description of the issue and, if relevant,
+                        which device and iOS version you're running.
+                    </p>
+                    <div class="support-actions">
+                        <a href="mailto:johanwilhelmkarlsson@gmail.com" class="sub-btn">
+                            ✉ johanwilhelmkarlsson@gmail.com
+                        </a>
+                        <a href="/garagiste/privacy/" class="sub-btn alt">Privacy Policy</a>
+                    </div>
+                </section>
+
+                <section class="support-box">
+                    <h2>Frequently Asked Questions</h2>
+
+                    <div class="faq-item">
+                        <h3>The app crashes on launch</h3>
+                        <p>Try restarting your iPhone and relaunching the app.
+                           If the issue persists, delete and reinstall from the App Store,
+                           then contact me if it still happens.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3>My progress was lost</h3>
+                        <p>Game data is stored locally on your device.
+                           Make sure iCloud backups are enabled so your progress is
+                           preserved if you switch phones.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3>How do I give feedback or suggest a feature?</h3>
+                        <p>Send an email to the address above — all feedback is welcome
+                           and actively used to shape future updates.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3>How much does the game cost?</h3>
+                        <p>Garagiste is a paid app. You pay once and get the full game —
+                           no subscriptions, no in-app purchases.</p>
+                    </div>
+                </section>
+            </div>
         </div>
 
-        <div class="faq-item">
-            <h3>How do I give feedback or suggest a feature?</h3>
-            <p>Send an email to the address above — all feedback is welcome
-               and actively used to shape future updates.</p>
+        <div class="sub-window-statusbar">
+            <span>© 2025 Johan Karlsson</span>
+            <a href="/garagiste/privacy/">Privacy Policy</a>
         </div>
-
-        <div class="faq-item">
-            <h3>How much does the game cost?</h3>
-            <p>Garagiste is a paid app. You pay once and get the full game —
-               no subscriptions, no in-app purchases.</p>
-        </div>
-    </div>
-</main>
-
-<footer>
-    © 2025 Johan Karlsson · <a href="/garagiste/privacy/">Privacy Policy</a>
-</footer>
+    </main>
 
 </body>
+
 </html>
