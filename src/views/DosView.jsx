@@ -1,7 +1,7 @@
 /* eslint-disable react/prop-types */
 import { EMAIL } from '../data/portfolio';
 
-export default function DosView({ lang, onOpenWindow }) {
+export default function DosView({ lang }) {
     const permalinkLabel = lang === 'sv' ? 'Öppna som egen sida' : 'Open standalone page';
 
     return (
@@ -21,13 +21,9 @@ export default function DosView({ lang, onOpenWindow }) {
                     <a className="desk-btn desk-btn-primary" href={`${EMAIL}?subject=Dreams%20of%20Speed`}>
                         Stay in the loop
                     </a>
-                    {onOpenWindow && (
-                        <button type="button" className="desk-btn" onClick={() => onOpenWindow('projekt')}>
-                            Explore my work
-                        </button>
-                    )}
+                    <a className="desk-btn" href="#projekt">Explore my work</a>
                     <a className="desk-btn" href="/dos/">
-                        {permalinkLabel} ↗
+                        {permalinkLabel}
                     </a>
                 </div>
             </div>

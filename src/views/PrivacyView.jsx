@@ -1,7 +1,7 @@
 /* eslint-disable react/prop-types */
 import { EMAIL } from '../data/portfolio';
 
-export default function PrivacyView({ lang, onOpenWindow }) {
+export default function PrivacyView({ lang }) {
     const permalinkLabel = lang === 'sv' ? 'Öppna som egen sida' : 'Open standalone page';
 
     return (
@@ -13,13 +13,9 @@ export default function PrivacyView({ lang, onOpenWindow }) {
                     <p className="desk-policy-updated">Last updated: October 21, 2026</p>
                 </div>
                 <div className="desk-project-actions">
-                    {onOpenWindow && (
-                        <button type="button" className="desk-btn" onClick={() => onOpenWindow('support')}>
-                            Support
-                        </button>
-                    )}
+                    <a className="desk-btn" href="#support">Support</a>
                     <a href="/garagiste/privacy/" className="desk-btn">
-                        {permalinkLabel} ↗
+                        {permalinkLabel}
                     </a>
                 </div>
             </div>

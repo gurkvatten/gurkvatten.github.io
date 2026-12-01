@@ -1,7 +1,7 @@
 /* eslint-disable react/prop-types */
 import { EMAIL } from '../data/portfolio';
 
-export default function SupportView({ lang, onOpenWindow }) {
+export default function SupportView({ lang }) {
     const permalinkLabel = lang === 'sv' ? 'Öppna som egen sida' : 'Open standalone page';
 
     return (
@@ -26,13 +26,9 @@ export default function SupportView({ lang, onOpenWindow }) {
                     <a href={EMAIL} className="desk-btn desk-btn-primary">
                         ✉ johanwilhelmkarlsson@gmail.com
                     </a>
-                    {onOpenWindow && (
-                        <button type="button" className="desk-btn" onClick={() => onOpenWindow('privacy')}>
-                            Privacy Policy
-                        </button>
-                    )}
+                    <a className="desk-btn" href="#privacy">Privacy Policy</a>
                     <a href="/garagiste/support/" className="desk-btn">
-                        {permalinkLabel} ↗
+                        {permalinkLabel}
                     </a>
                 </div>
             </div>

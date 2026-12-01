@@ -14,7 +14,7 @@ export default function SkillsView({ lang }) {
     return (
         <div className="desk-pane-pad">
             <div className="desk-section-header">
-                <h2 className="desk-section-title">{skills.title}</h2>
+                <h2 id="skills-title" className="desk-section-title">{skills.title}</h2>
                 <p className="desk-section-lead">{skills.body}</p>
             </div>
 

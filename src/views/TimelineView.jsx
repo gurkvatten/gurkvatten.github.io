@@ -9,20 +9,10 @@ const typeBadgeClass = {
 
 export default function TimelineView({ lang }) {
     const timeline = content[lang].timeline;
-    const colPeriod = lang === 'sv' ? 'Period' : 'Period';
-    const colDetails = lang === 'sv' ? 'Roll & Beskrivning' : 'Role & Details';
-    const colType = lang === 'sv' ? 'Kategori' : 'Category';
-
     return (
         <div className="desk-list-wrap">
             <div className="desk-pane-pad desk-pane-pad-tight">
-                <h2 className="desk-section-title">{timeline.title}</h2>
-            </div>
-
-            <div className="desk-list-header" aria-hidden="true">
-                <span>{colPeriod}</span>
-                <span>{colDetails}</span>
-                <span>{colType}</span>
+                <h2 id="timeline-title" className="desk-section-title">{timeline.title}</h2>
             </div>
 
             <ul className="desk-list-rows">
@@ -30,12 +20,7 @@ export default function TimelineView({ lang }) {
                     <li key={`${period}-${title}`} className="desk-list-row">
                         <div className="desk-list-period">{period}</div>
                         <div className="desk-list-main">
-                            <div className="desk-list-title-row">
-                                <h3 className="desk-list-title">{title}</h3>
-                                <span className={`desk-chip desk-chip-sm desk-mobile-only-badge ${typeBadgeClass[type] || ''}`}>
-                                    {typeLabel[lang][type]}
-                                </span>
-                            </div>
+                            <h3 className="desk-list-title">{title}</h3>
                             <p className="desk-list-subtitle">{subtitle}</p>
                             {body && <p className="desk-list-body">{body}</p>}
                         </div>
