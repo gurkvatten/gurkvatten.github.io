@@ -141,11 +141,43 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 body {
+    --dot-pattern: radial-gradient(circle, color-mix(in srgb, var(--desk-ink) 23%, transparent) .8px, transparent 1px);
     min-height: 100vh;
     margin: 0;
-    background: radial-gradient(circle, color-mix(in srgb, var(--desk-ink) 23%, transparent) .8px, transparent 1px) 0 0 / 19px 19px var(--desk-wall-color);
+    background: var(--dot-pattern) 0 0 / 19px 19px var(--desk-wall-color);
     color: var(--desk-ink);
     font: 400 1rem/1.6 var(--font-body);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    body {
+        isolation: isolate;
+        background: var(--desk-wall-color);
+    }
+
+    /* Alternate columns drift out of phase on two layers behind the page. */
+    body::before,
+    body::after {
+        content: "";
+        position: fixed;
+        inset: -8px;
+        z-index: -1;
+        pointer-events: none;
+        background: var(--dot-pattern) 8px 8px / 38px 19px;
+        animation: dot-drift 24s ease-in-out infinite;
+    }
+
+    body::after {
+        background-position-x: 27px;
+        animation-delay: -12s;
+    }
+
+    @keyframes dot-drift {
+        0%, 100% { transform: translate(0, -3px); }
+        25% { transform: translate(2px, 0); }
+        50% { transform: translate(0, 3px); }
+        75% { transform: translate(-2px, 0); }
+    }
 }
 
 :where(h1, h2, h3, h4) {
