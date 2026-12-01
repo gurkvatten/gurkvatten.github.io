@@ -82,8 +82,8 @@ body {
 }
 
 .hero-portrait {
-    background: var(--pink);
-    box-shadow: var(--hard-shadow), 9px 9px 0 var(--teal);
+    background: var(--lavender);
+    box-shadow: var(--hard-shadow), 9px 9px 0 var(--lime);
     padding: .65rem;
     width: min(100%, 25rem);
     transform: rotate(2deg);
@@ -104,7 +104,7 @@ body {
     }
 
     .hero-copy h1 .text-primary {
-        animation: hero-color-align 1.2s ease-out;
+        animation: hero-color-align 8s ease-in-out infinite;
     }
 }
 
@@ -120,21 +120,21 @@ body {
 
 @keyframes hero-frame-settle {
     from {
-        box-shadow: -4px -2px 0 var(--pink), 2px 2px 0 var(--teal);
+        box-shadow: -4px -2px 0 var(--pink), 2px 2px 0 var(--lime);
     }
 
     55% {
-        box-shadow: 6px 6px 0 var(--ink), 12px 9px 0 var(--teal);
+        box-shadow: 6px 6px 0 var(--ink), 12px 9px 0 var(--lime);
     }
 }
 
 @keyframes hero-color-align {
-    from {
-        text-shadow: -5px 0 var(--pink), 5px 0 var(--teal);
+    0%, 15%, 100% {
+        text-shadow: none;
     }
 
-    to {
-        text-shadow: 0 0 transparent, 0 0 transparent;
+    5% {
+        text-shadow: -4px 0 var(--pink), 4px 0 var(--teal);
     }
 }
 
@@ -148,7 +148,7 @@ body {
 }
 
 #root .btn-primary, #root .btn:hover {
-    background: var(--yellow);
+    background: var(--lime);
     color: var(--accent-ink);
 }
 
@@ -167,7 +167,7 @@ body {
 
 .chip-pink { --chip-background: var(--pink); }
 .chip-teal { --chip-background: var(--teal); }
-.chip-yellow { --chip-background: var(--yellow); }
+.chip-lime { --chip-background: var(--lime); }
 
 #root main p, #root footer p { color: var(--muted-ink); }
 #root main .hero-role { color: var(--ink); }

@@ -294,7 +294,7 @@ export const skillCategories = {
     tools: {
         items: ['Docker', 'CI/CD', 'Git', 'Xcode', 'Android Studio'],
         headingClass: 'text-base-content/45',
-        chipClass: 'chip-yellow',
+        chipClass: 'chip-lime',
     },
 };
 export const typeStyle = {
