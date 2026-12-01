@@ -110,7 +110,7 @@ export const content = {
                     description: 'Precis som i verkligheten kan allt hända. Väderomslag, krascher och Safety Cars kan vända strategin.',
                 },
             ],
-            tags: ['Manager Game', 'Strategy', 'Racing', 'iOS Native'],
+            tags: ['Manager Game', 'Strategy', 'Racing', 'KMP'],
             screenshotsLead: 'En titt in i',
             screenshotsHighlight: 'depån',
             screenshots: [
@@ -140,7 +140,7 @@ export const content = {
             releaseLink: 'Hämta Garagiste på App Store →',
         },
         footer: {
-            role: 'Utvecklare & Designer',
+            role: 'Utvecklare',
             copyright: '© 2025 Johan Karlsson. Byggd med DaisyUI & Tailwind CSS.',
         },
     },
@@ -239,7 +239,7 @@ export const content = {
                     description: 'Just like real life, anything can happen. Weather swings, crashes, and safety cars can flip the strategy.',
                 },
             ],
-            tags: ['Manager Game', 'Strategy', 'Racing', 'iOS Native'],
+            tags: ['Manager Game', 'Strategy', 'Racing', 'KMP],
             screenshotsLead: 'A peek into the',
             screenshotsHighlight: 'pit',
             screenshots: [
@@ -269,7 +269,7 @@ export const content = {
             releaseLink: 'Get Garagiste on the App Store →',
         },
         footer: {
-            role: 'Developer & Designer',
+            role: 'Developer',
             copyright: '© 2025 Johan Karlsson. Built with DaisyUI & Tailwind CSS.',
         },
     },
