@@ -2,19 +2,24 @@
 
 :root {
     color-scheme: light;
-    --paper: #f5f2e9;
-    --panel: #fcfaf4;
-    --soft: #e5dcfa;
-    --ink: #241838;
-    --muted-ink: #514562;
-    --purple: #4d2a8c;
-    --pink-ink: #8d2552;
-    --teal-ink: #006052;
-    --lime: #d6ec74;
-    --lavender: #b29be1;
-    --pink: #e479a7;
-    --teal: #74d5c4;
-    --accent-ink: #241838;
+    --paper: #eae3d5;
+    --panel: #f5f0e2;
+    --soft: #d8d1c4;
+    --ink: #292a27;
+    --muted-ink: #4d5049;
+    --link-ink: #762341;
+    --red-ink: #762341;
+    --green-ink: #3d4d25;
+    --lcd: #b6c582;
+    --lcd-highlight: #c9d69f;
+    --lcd-ink: #273319;
+    --lcd-muted: #394825;
+    --shell-gray: #b9b9af;
+    --bezel: #555953;
+    --rose: #dfa2ad;
+    --on-shell: #292a27;
+    --button-red: #802548;
+    --on-button: #fff8ee;
     --font-heading: "Bricolage Grotesque", system-ui, sans-serif;
     --font-body: "DM Sans", system-ui, sans-serif;
     --hard-shadow: 5px 5px 0 var(--ink);
@@ -22,14 +27,14 @@
 
 :root[data-theme="neo-dark"] {
     color-scheme: dark;
-    --paper: #1b142c;
-    --panel: #271d3c;
-    --soft: #34274d;
-    --ink: #f5f2e9;
-    --muted-ink: #dbcee9;
-    --purple: #d4bcff;
-    --pink-ink: #f7a9cd;
-    --teal-ink: #91e6d5;
+    --paper: #242522;
+    --panel: #30312c;
+    --soft: #3a3b35;
+    --ink: #f5efe0;
+    --muted-ink: #dad3c4;
+    --link-ink: #f5a9bd;
+    --red-ink: #f5a9bd;
+    --green-ink: #c2d398;
 }
 
 .site-grid {
@@ -40,7 +45,7 @@
     align-content: start;
     gap: var(--section-gap);
     padding: var(--section-gap) clamp(1rem, 4vw, 2rem);
-    --grid-line: color-mix(in srgb, var(--purple) 16%, transparent);
+    --grid-line: color-mix(in srgb, var(--ink) 14%, transparent);
     background-image:
         linear-gradient(var(--grid-line) 1px, transparent 1px),
         linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
@@ -95,8 +100,8 @@ portfolio-header { display: block; }
     padding: .35rem .65rem;
     border: 2px solid var(--ink);
     box-shadow: 3px 3px 0 var(--ink);
-    background: var(--lavender);
-    color: var(--accent-ink);
+    background: var(--shell-gray);
+    color: var(--on-shell);
     font-family: var(--font-heading);
     font-size: 1.25rem;
     font-weight: 800;
@@ -140,8 +145,8 @@ portfolio-header { display: block; }
 .site-links a[aria-current], .site-links a:hover,
 .section-nav a:hover, .site-control:hover {
     border-color: var(--ink);
-    background: var(--lime);
-    color: var(--accent-ink);
+    background: var(--button-red);
+    color: var(--on-button);
 }
 
 .site-menu { display: none; }
@@ -157,7 +162,7 @@ portfolio-header { display: block; }
 }
 
 :focus-visible {
-    outline: 3px solid var(--purple);
+    outline: 3px solid var(--link-ink);
     outline-offset: 3px;
 }
 
@@ -165,13 +170,13 @@ portfolio-header { display: block; }
     --bg: var(--paper);
     --surface: var(--panel);
     --border: var(--ink);
-    --primary: var(--purple);
+    --primary: var(--link-ink);
     --text: var(--ink);
     --muted: var(--muted-ink);
     --faint: var(--muted-ink);
     --line: var(--ink);
-    --red: var(--pink-ink);
-    --cyan: var(--teal-ink);
+    --red: var(--red-ink);
+    --cyan: var(--green-ink);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -201,14 +206,14 @@ h1 { font-stretch: 90%; }
     border: 2px solid var(--ink);
     border-radius: 0;
     box-shadow: 3px 3px 0 var(--ink);
-    background: var(--lime);
-    color: var(--accent-ink);
+    background: var(--button-red);
+    color: var(--on-button);
 }
 
 .project-page .button.alt { background: var(--panel); color: var(--ink); }
 .project-page .button:hover, .project-page .section-card .email-btn:hover {
-    background: var(--teal);
-    color: var(--accent-ink);
+    background: var(--lcd-highlight);
+    color: var(--on-shell);
     opacity: 1;
     transform: none;
 }
