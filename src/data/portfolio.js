@@ -239,7 +239,7 @@ export const content = {
                     description: 'Just like real life, anything can happen. Weather swings, crashes, and safety cars can flip the strategy.',
                 },
             ],
-            tags: ['Manager Game', 'Strategy', 'Racing', 'KMP],
+            tags: ['Manager Game', 'Strategy', 'Racing', 'KMP'],
             screenshotsLead: 'A peek into the',
             screenshotsHighlight: 'pit',
             screenshots: [
