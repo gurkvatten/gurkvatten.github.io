@@ -1,13 +1,13 @@
 const THEMES = [
-    { id: 'classic-blue', mode: 'light', swatch: '#667aa4', accent: '#3b5ba9', label: { sv: 'Klassisk Blå', en: 'Classic Blue' } },
-    { id: 'sunny-retro', mode: 'light', swatch: '#edd879', accent: '#2f4b8f', label: { sv: 'Solig Retro', en: 'Sunny Retro' } },
-    { id: 'seafoam', mode: 'light', swatch: '#467d84', accent: '#246b73', label: { sv: 'Havsgrön', en: 'Seafoam' } },
-    { id: 'sage', mode: 'light', swatch: '#73937e', accent: '#2e6846', label: { sv: 'Salvia', en: 'Sage' } },
-    { id: 'terracotta', mode: 'light', swatch: '#c97b63', accent: '#9c3b2e', label: { sv: 'Terrakotta', en: 'Terracotta' } },
-    { id: 'lavender', mode: 'light', swatch: '#8c82b8', accent: '#56489a', label: { sv: 'Lavendel', en: 'Lavender' } },
-    { id: 'graphite-dark', mode: 'dark', swatch: '#272d3a', accent: '#6b8ee8', label: { sv: 'Grafit Mörk', en: 'Graphite Dark' } },
-    { id: 'midnight-amber', mode: 'dark', swatch: '#252129', accent: '#d99a32', label: { sv: 'Midnatt & Bärnsten', en: 'Midnight Amber' } },
-    { id: 'terminal-green', mode: 'dark', swatch: '#192622', accent: '#34c77b', label: { sv: 'Terminal Grön', en: 'Terminal Green' } },
+    { id: 'classic-blue', mode: 'light', label: { sv: 'Klassisk Blå', en: 'Classic Blue' } },
+    { id: 'sunny-retro', mode: 'light', label: { sv: 'Solig Retro', en: 'Sunny Retro' } },
+    { id: 'seafoam', mode: 'light', label: { sv: 'Havsgrön', en: 'Seafoam' } },
+    { id: 'sage', mode: 'light', label: { sv: 'Salvia', en: 'Sage' } },
+    { id: 'terracotta', mode: 'light', label: { sv: 'Terrakotta', en: 'Terracotta' } },
+    { id: 'lavender', mode: 'light', label: { sv: 'Lavendel', en: 'Lavender' } },
+    { id: 'graphite-dark', mode: 'dark', label: { sv: 'Grafit Mörk', en: 'Graphite Dark' } },
+    { id: 'midnight-amber', mode: 'dark', label: { sv: 'Midnatt & Bärnsten', en: 'Midnight Amber' } },
+    { id: 'terminal-green', mode: 'dark', label: { sv: 'Terminal Grön', en: 'Terminal Green' } },
 ];
 
 const translations = {
@@ -19,7 +19,7 @@ const translations = {
         themes: 'Teman',
         lightGroup: 'Ljusa teman',
         darkGroup: 'Mörka teman',
-        home: 'Skrivbord / Hem',
+        home: 'Hem',
         project: 'Garagiste',
         skills: 'Färdigheter',
         timeline: 'Erfarenhet',
@@ -41,7 +41,7 @@ const translations = {
         themes: 'Themes',
         lightGroup: 'Light Themes',
         darkGroup: 'Dark Themes',
-        home: 'Desktop / Home',
+        home: 'Home',
         project: 'Garagiste',
         skills: 'Skills',
         timeline: 'Experience',
@@ -56,16 +56,6 @@ const translations = {
         languageTitle: 'Switch to Swedish',
     },
 };
-
-const BRAND_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <rect x="2" y="2" width="20" height="20" rx="4" fill="#4E66A6" stroke="#18181B" stroke-width="1.75" />
-    <rect x="5" y="5" width="14" height="9" rx="1.5" fill="#B8D4FF" stroke="#18181B" stroke-width="1.5" />
-    <circle cx="9.5" cy="9.2" r="1.1" fill="#18181B" />
-    <circle cx="14.5" cy="9.2" r="1.1" fill="#18181B" />
-    <path d="M9.5 11.7c.9.9 4.1.9 5 0" stroke="#18181B" stroke-width="1.4" stroke-linecap="round" />
-    <rect x="7" y="16.5" width="6" height="2" rx="1" fill="#E5E7EB" />
-    <circle cx="16.8" cy="17.5" r="1.1" fill="#52C41A" />
-</svg>`;
 
 function formatClock(date, lang) {
     const locale = lang === 'sv' ? 'sv-SE' : 'en-US';
@@ -173,10 +163,10 @@ class PortfolioHeader extends HTMLElement {
 
         const portfolioLinks = [
             ['/#hero', t.home],
-            ['/#projekt', t.project],
             ['/#skills', t.skills],
             ['/#timeline', t.timeline],
             ['/#news', t.news],
+            ['/#projekt', t.project],
             ['/#contact', t.contact],
         ];
 
@@ -187,21 +177,17 @@ class PortfolioHeader extends HTMLElement {
             ['/garagiste/privacy/', t.privacy, this.path === '/garagiste/privacy/' ? 'page' : ''],
         ];
 
-        const renderThemeBtn = (item) => {
-            const swatchBg = item.mode === 'dark'
-                ? `linear-gradient(135deg, ${item.swatch} 55%, ${item.accent} 55%)`
-                : item.swatch;
-            return `<button type="button" role="menuitem" class="sub-dropdown-item" data-theme-pick="${item.id}">
+        const renderThemeBtn = (item) =>
+            `<button type="button" role="menuitem" class="sub-dropdown-item" data-theme-pick="${item.id}">
                 <span class="sub-dropdown-check">${currentId === item.id ? '✓' : ''}</span>
-                <span class="sub-theme-swatch" style="background:${swatchBg}" aria-hidden="true"></span>
+                <span class="palette-swatch" data-palette="${item.id}" aria-hidden="true"></span>
                 <span>${item.label[this.language]}</span>
             </button>`;
-        };
 
         this.innerHTML = `
             <div class="sub-menubar">
                 <nav class="sub-menubar-left" aria-label="${t.menuAria}">
-                    <a class="sub-menu-trigger sub-menu-brand" href="/">${BRAND_SVG}<span>${t.brand}</span></a>
+                    <a class="sub-menu-trigger sub-menu-brand" href="/" aria-label="${t.brand}"><span class="sub-brand-icon" aria-hidden="true">✱</span><span class="sub-brand-name">${t.brand}</span></a>
 
                     <div class="sub-menu-group">
                         <button type="button" class="sub-menu-trigger" data-menu-trigger="portfolio" aria-expanded="false">${t.portfolio}</button>
