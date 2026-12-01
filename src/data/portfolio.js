@@ -284,23 +284,23 @@ export const skillCategories = {
     web: {
         items: ['React', 'Tailwind CSS', 'Node.js', 'HTML/CSS'],
         headingClass: 'text-secondary',
-        chipClass: 'chip-pink',
+        chipClass: 'chip-rose',
     },
     backend: {
         items: ['Java', 'SQL', 'REST APIs'],
         headingClass: 'text-accent',
-        chipClass: 'chip-teal',
+        chipClass: 'chip-lcd-highlight',
     },
     tools: {
         items: ['Docker', 'CI/CD', 'Git', 'Xcode', 'Android Studio'],
         headingClass: 'text-base-content/45',
-        chipClass: 'chip-lime',
+        chipClass: 'chip-lcd',
     },
 };
 export const typeStyle = {
     education: '',
-    work: 'chip-pink',
-    milestone: 'chip-teal',
+    work: 'chip-rose',
+    milestone: 'chip-lcd-highlight',
 };
 export const typeLabel = {
     sv: {

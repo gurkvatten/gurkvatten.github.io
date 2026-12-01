@@ -27,7 +27,7 @@ export default function ProjectView({ lang }) {
                             <div className="flex-1">
                                 <div className="flex flex-wrap items-center gap-2 mb-2">
                                     <h3 className="text-2xl font-black">{project.titleLead} {project.titleHighlight}</h3>
-                                    <span className="chip chip-pink font-bold">{project.releaseLabel}</span>
+                                    <span className="chip chip-rose font-bold">{project.releaseLabel}</span>
                                 </div>
                                 <p className="text-base-content/55 leading-relaxed mb-4 max-w-2xl text-sm">{project.intro}</p>
                                 <div className="flex flex-wrap gap-2 mb-5">

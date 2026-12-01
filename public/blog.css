@@ -1,7 +1,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 body { margin: 0; color: var(--ink); }
-a { color: var(--purple); text-underline-offset: .2em; }
+a { color: var(--link-ink); text-underline-offset: .2em; }
 
 .blog-main {
     --section-max-width: 49rem;
@@ -18,8 +18,8 @@ a { color: var(--purple); text-underline-offset: .2em; }
     display: inline-block;
     padding: .2rem .55rem;
     border: 1px solid var(--ink);
-    background: var(--lime);
-    color: var(--accent-ink);
+    background: var(--lcd);
+    color: var(--on-shell);
     font-weight: 700;
     font-size: .875rem;
 }
@@ -45,5 +45,5 @@ a { color: var(--purple); text-underline-offset: .2em; }
 .blog-prose blockquote {
     margin-inline: 0;
     padding-inline-start: 1rem;
-    border-inline-start: 3px solid var(--pink-ink);
+    border-inline-start: 3px solid var(--red-ink);
 }

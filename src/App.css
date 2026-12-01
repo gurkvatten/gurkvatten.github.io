@@ -8,10 +8,10 @@
     --color-base-200: var(--soft);
     --color-base-300: var(--panel);
     --color-base-content: var(--ink);
-    --color-primary: var(--purple);
+    --color-primary: var(--link-ink);
     --color-primary-content: var(--paper);
-    --color-secondary: var(--pink-ink);
-    --color-accent: var(--teal-ink);
+    --color-secondary: var(--red-ink);
+    --color-accent: var(--green-ink);
     --radius-field: 0;
     --radius-box: 0;
     --radius-selector: 0;
@@ -82,14 +82,27 @@ body {
 }
 
 .hero-portrait {
-    background: var(--lavender);
-    box-shadow: var(--hard-shadow), 9px 9px 0 var(--lime);
+    background: var(--shell-gray);
+    box-shadow: var(--hard-shadow), 9px 9px 0 var(--button-red);
     padding: .65rem;
     width: min(100%, 25rem);
     transform: rotate(2deg);
 }
 
-.hero-portrait img { border: 2px solid var(--accent-ink); }
+.hero-portrait img { border: 2px solid var(--on-shell); }
+
+.hero-copy {
+    background: repeating-linear-gradient(
+        0deg,
+        color-mix(in srgb, var(--lcd-ink) 5%, transparent) 0 1px,
+        transparent 1px 4px
+    ) var(--lcd);
+    border: 7px solid var(--bezel);
+    color: var(--lcd-ink);
+}
+
+.hero-copy :focus-visible { outline-color: var(--lcd-ink); }
+.hero-copy h1 .text-primary { color: var(--lcd-ink); }
 
 .hero-copy h1 {
     font-size: clamp(2.45rem, 8vw, 6rem);
@@ -120,11 +133,11 @@ body {
 
 @keyframes hero-frame-settle {
     from {
-        box-shadow: -4px -2px 0 var(--pink), 2px 2px 0 var(--lime);
+        box-shadow: -4px -2px 0 var(--rose), 2px 2px 0 var(--button-red);
     }
 
     55% {
-        box-shadow: 6px 6px 0 var(--ink), 12px 9px 0 var(--lime);
+        box-shadow: 6px 6px 0 var(--ink), 12px 9px 0 var(--button-red);
     }
 }
 
@@ -134,7 +147,7 @@ body {
     }
 
     5% {
-        text-shadow: -4px 0 var(--pink), 4px 0 var(--teal);
+        text-shadow: -4px 0 var(--rose), 4px 0 var(--lcd-highlight);
     }
 }
 
@@ -148,8 +161,8 @@ body {
 }
 
 #root .btn-primary, #root .btn:hover {
-    background: var(--lime);
-    color: var(--accent-ink);
+    background: var(--button-red);
+    color: var(--on-button);
 }
 
 .chip {
@@ -159,18 +172,19 @@ body {
     padding: .125rem .5rem;
     border: 1px solid var(--ink);
     border-radius: 0;
-    background: var(--chip-background, var(--lavender));
-    color: var(--accent-ink);
+    background: var(--chip-background, var(--shell-gray));
+    color: var(--on-shell);
     font-size: .875rem;
     line-height: 1.25;
 }
 
-.chip-pink { --chip-background: var(--pink); }
-.chip-teal { --chip-background: var(--teal); }
-.chip-lime { --chip-background: var(--lime); }
+.chip-rose { --chip-background: var(--rose); }
+.chip-lcd-highlight { --chip-background: var(--lcd-highlight); }
+.chip-lcd { --chip-background: var(--lcd); }
 
 #root main p, #root footer p { color: var(--muted-ink); }
-#root main .hero-role { color: var(--ink); }
+#root .hero-copy p { color: var(--lcd-muted); }
+#root .hero-copy .hero-role { color: var(--lcd-ink); }
 #root main .portfolio-card p { font-size: 1rem; }
 #root main .shot-image { width: 100%; height: auto; border: 2px solid var(--ink); }
 

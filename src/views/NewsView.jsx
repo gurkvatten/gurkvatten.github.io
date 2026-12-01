@@ -21,7 +21,7 @@ export default function NewsView({ lang }) {
                 <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     {latestPosts.map((post) => (
                         <article key={post.href} className="portfolio-card flex flex-col items-start p-5">
-                            <time dateTime={post.date} className="chip chip-lime tabular-nums mb-4">{post.label}</time>
+                            <time dateTime={post.date} className="chip chip-lcd tabular-nums mb-4">{post.label}</time>
                             <h3 lang={post.lang} className="text-2xl leading-tight mb-3">
                                 <a className="hover:underline" href={post.href}>{post.title}</a>
                             </h3>
