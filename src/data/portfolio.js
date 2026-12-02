@@ -9,6 +9,7 @@ import screenshotTeamSelection from '../assets/screenshot-teamselection.png';
 import screenshotUpgrades from '../assets/screenshot-upgrades.png';
 
 export const GITHUB = 'https://github.com/gurkvatten';
+export const JBOY_REPO = `${GITHUB}/jboy`;
 export const LINKEDIN = 'https://www.linkedin.com/in/johan-karlsson-871537223';
 export const EMAIL = 'mailto:johanwilhelmkarlsson@gmail.com';
 export const APPSTORE = 'https://apps.apple.com/se/app/garagiste/id6743622569';
@@ -75,6 +76,11 @@ export const content = {
                     type: 'milestone',
                 },
             ],
+        },
+        jboy: {
+            status: 'Tidig utveckling',
+            intro: 'Jag bygger en Game Boy-emulator från grunden i Java. Det är ett eget projekt där jag lär mig mer om datorarkitektur, emulering och testning.',
+            sourceLink: 'Se källkoden på GitHub',
         },
         news: {
             titleLead: 'Nyheter &',
@@ -204,6 +210,11 @@ export const content = {
                     type: 'milestone',
                 },
             ],
+        },
+        jboy: {
+            status: 'Early development',
+            intro: 'I’m building a Game Boy emulator from scratch in Java. It’s a personal project to learn more about computer architecture, hardware emulation, and software testing.',
+            sourceLink: 'View source on GitHub',
         },
         news: {
             titleLead: 'News &',

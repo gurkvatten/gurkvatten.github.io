@@ -4,6 +4,8 @@ Garagiste finns nu i App Store!
 
 Äntligen är dagen här – Garagiste är nu officiellt ute i App Store för både iPhone och iPad! Ladda ner, ta plats vid depåmuren och kör!
 
+Texten nedan beskriver också funktioner som tillkom efter lanseringen. Läs om den kompletta tävlingshelgen och de klassiska säsongerna i uppdateringarna. [Garagiste 2.0](/blogg/garagiste-2-0/) · [Garagiste 2.1](/blogg/garagiste-2-1/)
+
 Det här är inte ett kalkylark – det är depåmuren
 
 Regnet hänger i luften. Din försteförares däck är helt slut. Säkerhetsbilen rullar ut på banan. Går ni i depå nu, eller chansar ni och stannar ute?
@@ -30,6 +32,6 @@ Ladda ner och kör!
 
 Ditt stall väntar. Ladda ner Garagiste idag och se om du har vad som krävs för att ta hem mästerskapet!
 
-👉 Ladda ner Garagiste i App Store
+[Ladda ner Garagiste i App Store](https://apps.apple.com/se/app/garagiste-racing-manager/id6743622569)
 
 Har du testat spelet? Dela gärna med dig av dina bästa depåstrategier, feedback eller önskemål inför kommande uppdateringar.

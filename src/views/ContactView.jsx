@@ -12,7 +12,6 @@ export default function ContactView({ lang }) {
             emailLabel: 'E-post',
             pagesHeading: 'Fler sidor',
             blog: 'Blogg',
-            dos: 'Dreams of Speed',
             support: 'Garagiste-support',
             privacy: 'Integritetspolicy',
         }
@@ -21,7 +20,6 @@ export default function ContactView({ lang }) {
             emailLabel: 'Email',
             pagesHeading: 'More Pages',
             blog: 'Blog',
-            dos: 'Dreams of Speed',
             support: 'Garagiste Support',
             privacy: 'Privacy Policy',
         };
@@ -64,7 +62,7 @@ export default function ContactView({ lang }) {
                 <legend className="desk-groupbox-legend tone-green">{labels.pagesHeading}</legend>
                 <div className="desk-contact-pages">
                     <a href="#news" className="desk-btn">{labels.blog}</a>
-                    <a href="#dos" className="desk-btn">{labels.dos}</a>
+                    <a href="#jboy" className="desk-btn">JBoy</a>
                     <a href="#support" className="desk-btn">{labels.support}</a>
                     <a href="#privacy" className="desk-btn">{labels.privacy}</a>
                 </div>

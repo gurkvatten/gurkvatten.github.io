@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { content } from './data/portfolio';
 import { DEFAULT_LIGHT_THEME, DESKTOP_THEMES } from './data/themes';
 import ContactView from './views/ContactView';
-import DosView from './views/DosView';
 import HeroView from './views/HeroView';
+import JBoyView from './views/JBoyView';
 import NewsView from './views/NewsView';
 import PrivacyView from './views/PrivacyView';
 import ProjectView from './views/ProjectView';
@@ -12,7 +12,6 @@ import SupportView from './views/SupportView';
 import TimelineView from './views/TimelineView';
 
 const supplementarySections = [
-    { id: 'dos', label: { sv: 'Dreams of Speed', en: 'Dreams of Speed' }, View: DosView },
     { id: 'support', label: { sv: 'Garagiste-support', en: 'Garagiste Support' }, View: SupportView },
     { id: 'privacy', label: { sv: 'Integritetspolicy', en: 'Privacy Policy' }, View: PrivacyView },
 ];
@@ -84,8 +83,9 @@ export default function App() {
     const navigation = [
         ['skills', skills.title],
         ['timeline', isSwedish ? 'Erfarenhet' : 'Experience'],
-        ['news', isSwedish ? 'Blogg' : 'Blog'],
         ['projekt', 'Garagiste'],
+        ['jboy', 'JBoy'],
+        ['news', isSwedish ? 'Blogg' : 'Blog'],
         ['contact', isSwedish ? 'Kontakt' : 'Contact'],
     ];
 
@@ -145,11 +145,14 @@ export default function App() {
                 <section id="timeline" className="portfolio-section" aria-labelledby="timeline-title">
                     <TimelineView lang={lang} />
                 </section>
-                <section id="news" className="portfolio-section" aria-labelledby="news-title">
-                    <NewsView lang={lang} />
-                </section>
                 <section id="projekt" className="portfolio-section" aria-labelledby="project-title">
                     <ProjectView lang={lang} />
+                </section>
+                <section id="jboy" className="portfolio-section" aria-labelledby="jboy-title">
+                    <JBoyView lang={lang} />
+                </section>
+                <section id="news" className="portfolio-section" aria-labelledby="news-title">
+                    <NewsView lang={lang} />
                 </section>
                 <section id="contact" className="portfolio-section" aria-labelledby="contact-title">
                     <ContactView lang={lang} />

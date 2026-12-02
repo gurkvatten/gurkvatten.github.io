@@ -4,6 +4,8 @@ Garagiste is Now Available on the App Store!
 
 The day is finally here – Garagiste is now officially live on the App Store for both iPhone and iPad! Download it, take your place on the pit wall, and hit the track!
 
+The overview below also includes features added after launch. Read about the full race weekend and the classic seasons in the updates. [Garagiste 2.0](/blogg/en/garagiste-2-0/) · [Garagiste 2.1](/blogg/en/garagiste-2-1/)
+
 This Isn't a Spreadsheet – It's the Pit Wall
 
 Rain is in the air. Your lead driver's tires are completely shot. The safety car is heading out onto the track. Do you box now, or roll the dice and stay out?
@@ -30,7 +32,7 @@ Download and Race!
 
 Your team is waiting. Download Garagiste today and see if you have what it takes to bring home the championship!
 
-👉 Download Garagiste on the App Store
+[Download Garagiste on the App Store](https://apps.apple.com/se/app/garagiste-racing-manager/id6743622569)
 
 Have you tried the game yet? Feel free to share your best pit strategies, feedback, or feature requests for upcoming updates.
 
