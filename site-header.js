@@ -26,7 +26,6 @@ const translations = {
         news: 'Nyheter',
         contact: 'Kontakt',
         blog: 'Blogg',
-        dos: 'Dreams of Speed',
         support: 'Garagiste-support',
         privacy: 'Integritetspolicy',
         location: 'Sverige',
@@ -48,7 +47,6 @@ const translations = {
         news: 'News',
         contact: 'Contact',
         blog: 'Blog',
-        dos: 'Dreams of Speed',
         support: 'Garagiste Support',
         privacy: 'Privacy Policy',
         location: 'Sweden',
@@ -165,14 +163,14 @@ class PortfolioHeader extends HTMLElement {
             ['/#hero', t.home],
             ['/#skills', t.skills],
             ['/#timeline', t.timeline],
-            ['/#news', t.news],
             ['/#projekt', t.project],
+            ['/#jboy', 'JBoy'],
+            ['/#news', t.news],
             ['/#contact', t.contact],
         ];
 
         const pageLinks = [
             [blogPath, t.blog, this.isBlog ? 'page' : ''],
-            ['/dos/', t.dos, this.path === '/dos/' ? 'page' : ''],
             ['/garagiste/support/', t.support, this.path === '/garagiste/support/' ? 'page' : ''],
             ['/garagiste/privacy/', t.privacy, this.path === '/garagiste/privacy/' ? 'page' : ''],
         ];
