@@ -308,7 +308,7 @@ export const skillCategories = {
         chipClass: 'chip-rose',
     },
     backend: {
-        items: ['Java', 'SQL', 'REST APIs'],
+        items: ['Java', 'Spring Boot', 'Quarkus', 'SQL', 'REST APIs'],
         headingClass: 'text-accent',
         chipClass: 'chip-lcd-highlight',
     },
