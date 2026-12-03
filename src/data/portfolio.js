@@ -22,7 +22,7 @@ export const content = {
             lastName: 'Karlsson',
             titleRole: 'Utvecklare',
             available: 'Öppen för möjligheter',
-            body: 'Jag är en utvecklare specialiserad på Java och mobilutveckling i Swift och Kotlin. Jag har erfarenhet från fullstack-projekt och frontend med Flutter, och drivs av att skapa rena och funktionella lösningar.',
+            body: 'Jag heter Johan och pluggar till Javautvecklare med en bakgrund inom mobilutveckling. På fritiden bygger jag Garagiste, ett racingspel där du leder ditt eget stall. Just nu bygger jag också en Game Boy-emulator och experimenterar med att skapa ett eget Game Boy-spel.',
             ctaContact: 'Kontakta Mig',
             ctaGithub: 'GitHub',
             ctaLinkedin: 'LinkedIn',
@@ -43,8 +43,8 @@ export const content = {
                 {
                     period: '2026 – Idag',
                     title: 'Praktik',
-                    subtitle: 'MobilityGuard – Javautvecklare',
-                    body: 'Jag är ute på praktik just nu.',
+                    subtitle: 'MobilityGuard',
+                    body: 'Under min LIA arbetar jag med backendutveckling.',
                     type: 'education',
                 },
                 {
@@ -161,7 +161,7 @@ export const content = {
             lastName: 'Karlsson',
             titleRole: 'Developer',
             available: 'Open to opportunities',
-            body: "I'm an developer specializing in Java and mobile development with Swift and Kotlin. I have experience in both fullstack projects and frontend work with Flutter, and I enjoy building clean, functional solutions.",
+            body: 'I’m Johan. I’m studying to become a Java developer and have a background in mobile development. In my spare time, I work on Garagiste, a racing game where you run your own team. I’m also building a Game Boy emulator and experimenting with making my own Game Boy game.',
             ctaContact: 'Contact Me',
             ctaGithub: 'GitHub',
             ctaLinkedin: 'LinkedIn',
@@ -182,8 +182,8 @@ export const content = {
                 {
                     period: '2026 – Present',
                     title: 'Internship',
-                    subtitle: 'MobilityGuard – Java Developer',
-                    body: 'Right now im doing my internship.',
+                    subtitle: 'MobilityGuard',
+                    body: 'I work on backend development during my internship.',
                     type: 'education',
                 },
                 {
