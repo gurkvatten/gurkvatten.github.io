@@ -79,7 +79,7 @@ export default function App() {
     const [lang, setLang] = useState(() => localStorage.getItem('lang') === 'en' ? 'en' : 'sv');
     const [themeId, setThemeId] = useState(() => document.documentElement.dataset.portfolioTheme ?? DEFAULT_LIGHT_THEME);
     const isSwedish = lang === 'sv';
-    const { hero, skills, footer } = content[lang];
+    const { hero, skills, gameBoyGame, footer } = content[lang];
     const navigation = [
         ['skills', skills.title],
         ['timeline', isSwedish ? 'Erfarenhet' : 'Experience'],
@@ -150,6 +150,15 @@ export default function App() {
                 </section>
                 <section id="jboy" className="portfolio-section" aria-labelledby="jboy-title">
                     <JBoyView lang={lang} />
+                </section>
+                <section id="game-boy-game" className="portfolio-section" aria-labelledby="game-boy-game-title">
+                    <div className="desk-pane-pad">
+                        <div className="desk-project-title-row">
+                            <span className="desk-tag">{gameBoyGame.status}</span>
+                            <h2 id="game-boy-game-title" className="desk-section-title">{gameBoyGame.title}</h2>
+                        </div>
+                        <p className="desk-project-copy">{gameBoyGame.intro}</p>
+                    </div>
                 </section>
                 <section id="news" className="portfolio-section" aria-labelledby="news-title">
                     <NewsView lang={lang} />

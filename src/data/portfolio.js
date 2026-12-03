@@ -82,6 +82,11 @@ export const content = {
             intro: 'Jag bygger en Game Boy-emulator från grunden i Java. Det är ett eget projekt där jag lär mig mer om datorarkitektur, emulering och testning.',
             sourceLink: 'Se källkoden på GitHub',
         },
+        gameBoyGame: {
+            title: 'Namnlöst Game Boy-spel',
+            status: 'Tidig utveckling',
+            intro: 'Jag experimenterar med att skapa ett spel till Game Boy i GB Studio och gör pixelgrafiken i Aseprite.',
+        },
         news: {
             titleLead: 'Nyheter &',
             titleHighlight: 'vad jag gör nu',
@@ -215,6 +220,11 @@ export const content = {
             status: 'Early development',
             intro: 'I’m building a Game Boy emulator from scratch in Java. It’s a personal project to learn more about computer architecture, hardware emulation, and software testing.',
             sourceLink: 'View source on GitHub',
+        },
+        gameBoyGame: {
+            title: 'Untitled Game Boy game',
+            status: 'Early development',
+            intro: 'I’m experimenting with making a Game Boy game in GB Studio and creating the pixel art in Aseprite.',
         },
         news: {
             titleLead: 'News &',
